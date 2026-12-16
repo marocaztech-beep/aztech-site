@@ -1,0 +1,1340 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AZ TECH Maroc | Aztechma.ma</title>
+    <meta name="description" content="AZ TECH Maroc : smartphones, ordinateurs, téléviseurs et accessoires. Commandez en ligne sur Aztechma.ma, livraison partout au Maroc.">
+    <link rel="canonical" href="https://www.aztechma.ma/">
+    <meta name="theme-color" content="#101012">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="AZ TECH Maroc">
+    <meta property="og:title" content="AZ TECH Maroc | Aztechma.ma">
+    <meta property="og:description" content="Smartphones, ordinateurs, téléviseurs et accessoires. Commandez en ligne avec livraison partout au Maroc.">
+    <meta property="og:url" content="https://www.aztechma.ma/">
+    <meta property="og:image" content="https://www.aztechma.ma/assets/az-symbol.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" type="image/png" href="/assets/az-symbol-small.png">
+    <link rel="stylesheet" href="/assets/vendor/fontawesome/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/assets/site.css">
+    <script src="/config.js"></script>
+    <style>
+        body { font-family: 'Inter', sans-serif; background-color: #f5f5f6; }
+        .hide-scroll::-webkit-scrollbar { display: none; }
+        .hide-scroll { -ms-overflow-style: none; scrollbar-width: none; }
+        button, a { -webkit-tap-highlight-color: transparent; }
+        .nav-link { display: inline-flex; min-height: 32px; align-items: center; }
+        .nav-link.text-brand-blue { color: #e5091b; border-color: #e5091b; }
+        .brand-wordmark { display: inline-flex; align-items: center; gap: .2rem; white-space: nowrap; }
+        .brand-wordmark img { height: 2.65rem; width: 3.5rem; object-fit: contain; }
+        .brand-wordmark-copy { position: relative; display: inline-block; padding-bottom: .18em; white-space: nowrap; color: #f3f4f6; font-family: 'Arial Black', Inter, sans-serif; font-size: .94rem; font-style: italic; font-weight: 900; letter-spacing: -.045em; line-height: 1; }
+        .brand-wordmark-copy::after { position: absolute; right: 0; bottom: -.02em; left: 0; height: .38em; border-bottom: 3px solid #E5091B; border-radius: 0 0 50% 50%; content: ''; transform: rotate(-3deg); }
+        .category-banner-image { transform: scale(1); transition: transform .3s ease; }
+        .category-banner:hover .category-banner-image { transform: scale(1.06); }
+        .hero-banner { background: radial-gradient(ellipse at 85% 15%, #252529 0%, #101012 54%, #080809 100%); }
+        .drawer-backdrop[aria-hidden="true"] { display: none; }
+        .product-description.is-collapsed { max-height: 9.5rem; overflow: hidden; -webkit-mask-image: linear-gradient(#000 65%, transparent); mask-image: linear-gradient(#000 65%, transparent); }
+        .delivery-option:has(input:checked) { border-color: #E5091B; background: #fff5f5; }
+        @keyframes order-sent {
+            0% { opacity: 0; transform: translateY(8px) scale(.75); }
+            70% { opacity: 1; transform: translateY(-2px) scale(1.08); }
+            100% { opacity: 1; transform: translateY(0) scale(1); }
+        }
+        @keyframes paper-plane-send {
+            from { transform: translateX(-2px) rotate(-8deg); }
+            to { transform: translateX(3px) rotate(8deg); }
+        }
+        .checkout-success-icon { animation: order-sent .45s ease-out both; }
+        .order-sending-icon { animation: paper-plane-send .55s ease-in-out infinite alternate; }
+        @media (prefers-reduced-motion: reduce) {
+            .checkout-success-icon, .order-sending-icon { animation: none; }
+            .category-banner-image { transition: none; }
+        }
+    </style>
+</head>
+<body class="text-gray-800">
+
+    <!-- Main Header -->
+    <header class="bg-brand-blue text-white sticky top-0 z-50 shadow-md">
+        <div class="container mx-auto flex items-center justify-between gap-2 px-3 py-1 sm:px-4 sm:py-1.5 lg:gap-6">
+            <div class="flex shrink-0 items-center gap-1 lg:hidden">
+                <button id="mobile-menu-button" type="button" onclick="openDrawer('category-drawer')" class="flex h-11 w-11 items-center justify-center rounded-lg text-xl text-white transition hover:bg-white/10" aria-label="Ouvrir les catégories" aria-controls="category-drawer" aria-expanded="false">
+                    <i class="fa-solid fa-bars" aria-hidden="true"></i>
+                </button>
+                <button type="button" onclick="openDrawer('cart-drawer')" class="relative flex h-11 w-11 items-center justify-center rounded-lg text-xl text-white transition hover:bg-white/10" aria-label="Ouvrir le panier">
+                    <i class="fa-solid fa-bag-shopping" aria-hidden="true"></i>
+                    <span id="mobile-cart-count" class="absolute right-0 top-0 flex h-5 min-w-5 items-center justify-center rounded-full bg-brand-orange px-1 text-xs font-bold text-white" aria-live="polite">0</span>
+                </button>
+            </div>
+
+            <a href="#" onclick="switchTab('accueil')" class="absolute left-1/2 flex -translate-x-1/2 items-center justify-center lg:static lg:translate-x-0 lg:flex-none lg:justify-start" aria-label="AZ TECH Maroc, accueil">
+                <span class="brand-wordmark" aria-hidden="true">
+                    <img src="/assets/az-symbol.png" alt="" fetchpriority="high">
+                    <span class="brand-wordmark-copy">TECH MAROC</span>
+                </span>
+            </a>
+
+            <div class="hidden min-w-0 max-w-xl flex-1 lg:block">
+                <form id="search-form" class="relative flex w-full items-center gap-2" onsubmit="searchProducts(event)">
+                    <input id="search-input" type="search" data-i18n-placeholder="searchPlaceholder" placeholder="Rechercher un produit ou une marque..." class="min-w-0 w-full rounded-md px-4 py-2.5 text-base text-gray-800 focus:outline-none focus:ring-2 focus:ring-brand-orange">
+                    <button type="submit" class="shrink-0 self-stretch rounded-md bg-brand-orange px-5 py-2 font-semibold text-white transition hover:brightness-95">
+                        <span data-i18n="search">Rechercher</span>
+                    </button>
+                </form>
+            </div>
+
+            <button id="desktop-cart-button" type="button" onclick="openDrawer('cart-drawer')" class="hidden shrink-0 items-center gap-2 rounded-lg border border-white/25 px-4 py-3 font-semibold text-white transition hover:border-brand-orange hover:bg-white/10 lg:inline-flex" aria-label="Ouvrir le panier">
+                <i class="fa-solid fa-bag-shopping" aria-hidden="true"></i>
+                <span data-i18n="cart">Panier</span>
+                <span id="desktop-cart-count" class="rounded-full bg-brand-orange px-2 py-0.5 text-xs font-bold text-white" aria-live="polite">0</span>
+            </button>
+
+            <button id="mobile-search-button" type="button" onclick="toggleMobileSearch()" class="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg text-xl text-white transition hover:bg-white/10 lg:hidden" aria-label="Rechercher" aria-expanded="false" aria-controls="mobile-search-panel">
+                <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+            </button>
+        </div>
+
+        <div id="mobile-search-panel" class="hidden border-t border-white/10 px-3 py-3 lg:hidden">
+            <form id="mobile-search-form" class="flex items-center gap-2" onsubmit="searchProducts(event)">
+                <input id="mobile-search-input" type="search" data-i18n-placeholder="searchPlaceholder" placeholder="Rechercher un produit ou une marque..." class="min-w-0 flex-1 rounded-lg bg-white px-3 py-2.5 text-base text-gray-800 focus:outline-none focus:ring-2 focus:ring-brand-orange">
+                <button type="submit" class="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-brand-orange text-white" aria-label="Lancer la recherche">
+                    <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+                </button>
+            </form>
+        </div>
+
+        <!-- Navigation Menu -->
+        <nav class="hidden bg-white text-gray-800 border-b border-gray-200 shadow-sm lg:block">
+            <div class="container mx-auto px-4 overflow-x-auto hide-scroll">
+                <ul class="flex min-w-max gap-4 sm:gap-8 text-sm font-medium py-1 whitespace-nowrap">
+                    <li><button onclick="switchTab('accueil')" id="nav-accueil" class="nav-link text-brand-blue border-b-2 border-brand-blue font-bold pb-1 hover:text-brand-blue transition" data-i18n="home">الرئيسية</button></li>
+                    <li><button onclick="switchTab('catalogue')" id="nav-catalogue" class="nav-link text-gray-600 hover:text-brand-blue transition" data-i18n="allProducts">جميع المنتجات</button></li>
+                    <li><button onclick="switchTab('telephones')" id="nav-telephones" class="nav-link text-gray-600 hover:text-brand-blue transition" data-i18n="phones">الهواتف</button></li>
+                    <li><button onclick="switchTab('laptops')" id="nav-laptops" class="nav-link text-gray-600 hover:text-brand-blue transition" data-i18n="laptops">الحواسيب المحمولة</button></li>
+                    <li><button onclick="switchTab('accessoires')" id="nav-accessoires" class="nav-link text-gray-600 hover:text-brand-blue transition" data-i18n="accessories">الإكسسوارات</button></li>
+                    <li><button onclick="switchTab('televiseurs')" id="nav-televiseurs" class="nav-link text-gray-600 hover:text-brand-blue transition" data-i18n="tvs">التلفزيونات</button></li>
+                    <li><button onclick="switchTab('electromenagers')" id="nav-electromenagers" class="nav-link text-gray-600 hover:text-brand-blue transition" data-i18n="appliances">الأجهزة المنزلية</button></li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+
+    <div id="drawer-backdrop" class="drawer-backdrop fixed inset-0 z-[110] bg-black/50" aria-hidden="true" onclick="closeDrawers()"></div>
+    <aside id="category-drawer" class="fixed inset-y-0 left-0 z-[120] flex w-[85vw] max-w-xs -translate-x-full flex-col bg-white shadow-2xl transition-transform duration-200 lg:hidden" role="dialog" aria-modal="true" aria-labelledby="category-drawer-title" aria-hidden="true">
+        <div class="flex items-center justify-between border-b border-gray-200 px-5 py-4">
+            <h2 id="category-drawer-title" class="text-lg font-bold text-brand-blue" data-i18n="categories">Catégories</h2>
+            <button type="button" onclick="closeDrawers()" class="flex h-10 w-10 items-center justify-center rounded-lg text-gray-600 hover:bg-gray-100" aria-label="Fermer">
+                <i class="fa-solid fa-xmark text-lg" aria-hidden="true"></i>
+            </button>
+        </div>
+        <nav class="overflow-y-auto p-3" aria-label="Catégories de produits">
+            <button onclick="switchTab('accueil'); closeDrawers()" class="flex w-full items-center gap-3 rounded-lg px-3 py-3 text-start font-semibold text-gray-700 hover:bg-gray-100"><i class="fa-solid fa-house w-5 text-brand-orange" aria-hidden="true"></i><span data-i18n="home">Accueil</span></button>
+            <button onclick="switchTab('catalogue'); closeDrawers()" class="flex w-full items-center gap-3 rounded-lg px-3 py-3 text-start font-semibold text-gray-700 hover:bg-gray-100"><i class="fa-solid fa-border-all w-5 text-brand-orange" aria-hidden="true"></i><span data-i18n="allProducts">Tous les articles</span></button>
+            <button onclick="switchTab('telephones'); closeDrawers()" class="flex w-full items-center gap-3 rounded-lg px-3 py-3 text-start font-semibold text-gray-700 hover:bg-gray-100"><i class="fa-solid fa-mobile-screen-button w-5 text-brand-orange" aria-hidden="true"></i><span data-i18n="phones">Téléphones</span></button>
+            <button onclick="switchTab('laptops'); closeDrawers()" class="flex w-full items-center gap-3 rounded-lg px-3 py-3 text-start font-semibold text-gray-700 hover:bg-gray-100"><i class="fa-solid fa-laptop w-5 text-brand-orange" aria-hidden="true"></i><span data-i18n="laptops">Ordinateurs portables</span></button>
+            <button onclick="switchTab('accessoires'); closeDrawers()" class="flex w-full items-center gap-3 rounded-lg px-3 py-3 text-start font-semibold text-gray-700 hover:bg-gray-100"><i class="fa-solid fa-headphones w-5 text-brand-orange" aria-hidden="true"></i><span data-i18n="accessories">Accessoires</span></button>
+            <button onclick="switchTab('televiseurs'); closeDrawers()" class="flex w-full items-center gap-3 rounded-lg px-3 py-3 text-start font-semibold text-gray-700 hover:bg-gray-100"><i class="fa-solid fa-tv w-5 text-brand-orange" aria-hidden="true"></i><span data-i18n="tvs">Téléviseurs</span></button>
+            <button onclick="switchTab('electromenagers'); closeDrawers()" class="flex w-full items-center gap-3 rounded-lg px-3 py-3 text-start font-semibold text-gray-700 hover:bg-gray-100"><i class="fa-solid fa-blender w-5 text-brand-orange" aria-hidden="true"></i><span data-i18n="appliances">Électroménager</span></button>
+        </nav>
+    </aside>
+
+    <aside id="cart-drawer" class="fixed inset-y-0 right-0 z-[120] flex w-[92vw] max-w-md translate-x-full flex-col bg-white shadow-2xl transition-transform duration-200" role="dialog" aria-modal="true" aria-labelledby="cart-drawer-title" aria-hidden="true">
+        <div class="flex items-center justify-between border-b border-gray-200 px-5 py-4">
+            <h2 id="cart-drawer-title" class="text-lg font-bold text-brand-blue"><span data-i18n="cart">Panier</span> <span class="text-gray-500">(<span id="cart-drawer-count">0</span>)</span></h2>
+            <button type="button" onclick="closeDrawers()" class="flex h-10 w-10 items-center justify-center rounded-lg text-gray-600 hover:bg-gray-100" aria-label="Fermer">
+                <i class="fa-solid fa-xmark text-lg" aria-hidden="true"></i>
+            </button>
+        </div>
+        <div id="cart-items" class="flex-1 space-y-3 overflow-y-auto p-4"></div>
+        <div class="border-t border-gray-200 p-4">
+            <div class="mb-4 flex items-center justify-between text-lg font-bold text-brand-blue">
+                <span data-i18n="total">Total</span><span id="cart-total">0 DH</span>
+            </div>
+            <button id="checkout-cart-button" type="button" onclick="checkoutCart()" class="w-full rounded-lg bg-brand-orange px-5 py-3 font-bold text-white transition hover:brightness-95 disabled:cursor-not-allowed disabled:opacity-50" disabled data-i18n="finalizeOrder">Finaliser la commande</button>
+        </div>
+    </aside>
+    <p id="cart-announcement" class="sr-only" aria-live="polite"></p>
+
+    <main class="container mx-auto px-4 py-8 min-h-[60vh]">
+        <section id="search-results" class="hidden mb-10">
+            <div class="mb-5 flex flex-wrap items-end justify-between gap-3">
+                <div>
+                    <p class="mb-1 text-sm font-semibold uppercase tracking-wide text-gray-500" data-i18n="searchLabel">بحث</p>
+                    <h2 id="search-results-title" class="text-2xl font-bold text-brand-blue"></h2>
+                </div>
+                <button type="button" onclick="switchTab('catalogue')" class="font-semibold text-brand-blue underline underline-offset-4" data-i18n="viewCatalog">عرض جميع المنتجات</button>
+            </div>
+            <div id="search-results-container" class="grid grid-cols-2 gap-4 md:grid-cols-3 md:gap-6 lg:grid-cols-4"></div>
+        </section>
+        
+        <!-- ACCUEIL TAB -->
+        <div id="tab-accueil" class="tab-content block">
+            <!-- Hero Banner -->
+            <div class="hero-banner mb-10 overflow-hidden rounded-2xl bg-brand-blue px-6 py-8 text-white shadow-lg md:px-12 md:py-10">
+                <div>
+                    <div class="relative z-10">
+                        <p class="mb-3 text-sm font-semibold uppercase tracking-[0.2em] text-brand-silver">AZ TECH · Technologie pour tous</p>
+                        <h2 class="max-w-3xl text-3xl font-bold leading-tight md:text-5xl">Le smartphone qu’il vous faut, au prix juste.</h2>
+                        <p class="mt-4 max-w-2xl text-base text-white/80 md:text-lg">Apple, Samsung, Xiaomi et bien plus. Découvrez notre sélection de téléphones et commandez simplement partout au Maroc.</p>
+                        <div class="mt-7 flex flex-wrap items-center gap-3">
+                            <button onclick="switchTab('telephones')" class="rounded-md bg-brand-orange px-6 py-3 font-bold text-white transition hover:brightness-95">Découvrir les téléphones</button>
+                            <button onclick="switchTab('catalogue')" class="rounded-md border border-white/25 px-6 py-3 font-bold text-white transition hover:bg-white/10">Tout le catalogue</button>
+                        </div>
+                        <p class="mt-4 text-sm text-white/65">Livraison partout au Maroc · Confirmation avant expédition</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Categories -->
+            <section class="mb-10" aria-labelledby="categories-title">
+                <h3 id="categories-title" class="mb-5 text-center text-lg font-extrabold uppercase tracking-[0.18em] text-brand-blue sm:text-xl" data-i18n="categories">الأصناف</h3>
+                <div class="mx-auto grid max-w-5xl grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
+                    <button onclick="switchTab('telephones')" class="category-banner group flex h-24 w-full items-center overflow-hidden rounded-md bg-gradient-to-r from-teal-400 to-sky-900 text-left shadow-md transition hover:-translate-y-0.5 hover:shadow-lg focus:outline-none focus:ring-2 focus:ring-brand-orange">
+                        <span class="h-full w-[40%] shrink-0 overflow-hidden bg-transparent"><img src="assets/products/iphone-15-pro-max.jpg" alt="" loading="lazy" class="category-banner-image h-full w-full object-contain mix-blend-multiply"></span>
+                        <span class="flex-1 px-3 text-right text-lg font-extrabold italic text-white drop-shadow-md sm:text-xl" data-i18n="phones">الهواتف</span>
+                    </button>
+                    <button onclick="switchTab('televiseurs')" class="category-banner group flex h-24 w-full items-center overflow-hidden rounded-md bg-gradient-to-r from-yellow-400 to-orange-500 text-left shadow-md transition hover:-translate-y-0.5 hover:shadow-lg focus:outline-none focus:ring-2 focus:ring-brand-orange">
+                        <span class="h-full w-[40%] shrink-0 overflow-hidden bg-transparent"><img src="assets/products/samsung-crystal-uhd-55.png" alt="" loading="lazy" class="category-banner-image h-full w-full object-contain mix-blend-multiply"></span>
+                        <span class="flex-1 px-3 text-right text-lg font-extrabold italic text-white drop-shadow-md sm:text-xl" data-i18n="tvs">التلفزيونات</span>
+                    </button>
+                    <button onclick="switchTab('laptops')" class="category-banner group flex h-24 w-full items-center overflow-hidden rounded-md bg-gradient-to-r from-violet-500 to-indigo-900 text-left shadow-md transition hover:-translate-y-0.5 hover:shadow-lg focus:outline-none focus:ring-2 focus:ring-brand-orange">
+                        <span class="h-full w-[40%] shrink-0 overflow-hidden bg-transparent"><img src="assets/products/hp-elitebook-840-g8.png" alt="" loading="lazy" class="category-banner-image h-full w-full object-contain mix-blend-multiply"></span>
+                        <span class="flex-1 px-3 text-right text-lg font-extrabold italic text-white drop-shadow-md sm:text-xl" data-i18n="laptops">الحواسيب المحمولة</span>
+                    </button>
+                    <button onclick="switchTab('accessoires')" class="category-banner group flex h-24 w-full items-center overflow-hidden rounded-md bg-gradient-to-r from-cyan-500 to-blue-900 text-left shadow-md transition hover:-translate-y-0.5 hover:shadow-lg focus:outline-none focus:ring-2 focus:ring-brand-orange">
+                        <span class="h-full w-[40%] shrink-0 overflow-hidden bg-transparent"><img src="assets/products/redmi-buds-5.jpg" alt="" loading="lazy" class="category-banner-image h-full w-full object-contain mix-blend-multiply"></span>
+                        <span class="flex-1 px-3 text-right text-lg font-extrabold italic text-white drop-shadow-md sm:text-xl" data-i18n="accessories">الإكسسوارات</span>
+                    </button>
+                    <button onclick="switchTab('electromenagers')" class="category-banner group flex h-24 w-full items-center overflow-hidden rounded-md bg-gradient-to-r from-emerald-400 to-green-900 text-left shadow-md transition hover:-translate-y-0.5 hover:shadow-lg focus:outline-none focus:ring-2 focus:ring-brand-orange">
+                        <span class="h-full w-[40%] shrink-0 overflow-hidden bg-transparent"><img src="assets/products/delonghi-magnifica.jpg" alt="" loading="lazy" class="category-banner-image h-full w-full object-contain mix-blend-multiply"></span>
+                        <span class="flex-1 px-3 text-right text-lg font-extrabold italic text-white drop-shadow-md sm:text-xl" data-i18n="appliances">الأجهزة المنزلية</span>
+                    </button>
+                </div>
+            </section>
+
+            <section class="mb-12" aria-labelledby="promotions-title">
+                <div class="mb-5 flex flex-wrap items-end justify-between gap-3">
+                    <div>
+                        <p class="mb-1 text-sm font-semibold text-brand-blue/70" data-i18n="promotionEyebrow">اختيارات بأسعار مخفضة</p>
+                        <h3 id="promotions-title" class="text-2xl font-bold text-brand-blue" data-i18n="promotions">عروض حصرية</h3>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <button id="promotions-previous" type="button" class="flex h-10 w-10 items-center justify-center rounded-full border border-gray-300 bg-white text-brand-blue transition hover:border-brand-blue hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-brand-orange" aria-label="العرض السابق">
+                            <i class="fa-solid fa-arrow-left" aria-hidden="true"></i>
+                        </button>
+                        <button id="promotions-next" type="button" class="flex h-10 w-10 items-center justify-center rounded-full border border-gray-300 bg-white text-brand-blue transition hover:border-brand-blue hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-brand-orange" aria-label="العرض التالي">
+                            <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+                        </button>
+                    </div>
+                </div>
+                <div id="promotions-slider" class="hide-scroll flex snap-x snap-mandatory gap-4 overflow-x-auto scroll-smooth pb-3" aria-label="المنتجات المخفضة" aria-live="off"></div>
+            </section>
+
+            <!-- Featured Products -->
+            <section class="mb-12">
+                <div class="flex flex-wrap justify-between items-end gap-3 mb-6">
+                    <div>
+                        <h3 class="text-xl font-bold border-b-2 border-brand-orange inline-block pb-1" data-i18n="featured">منتجات مميزة</h3>
+                        <p class="mt-2 text-sm text-gray-500" data-i18n="priceNote">يرجى تأكيد السعر والتوفر مع فريقنا.</p>
+                    </div>
+                    <button onclick="switchTab('catalogue')" class="text-sm font-semibold text-brand-blue hover:underline" data-i18n="viewAll">عرض الكل</button>
+                </div>
+                <div id="featured-products-container" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 md:gap-6">
+                    <!-- Products injected via JS -->
+                </div>
+            </section>
+
+            <section class="mb-12 grid grid-cols-1 gap-3 sm:grid-cols-3 sm:gap-4" aria-labelledby="trust-title">
+                <h3 id="trust-title" class="sr-only" data-i18n="trustTitle">معلومات تهمك قبل الطلب</h3>
+                <article class="rounded-xl border border-gray-200 border-t-2 border-t-brand-orange bg-white p-4 sm:p-5">
+                    <h4 class="font-bold text-brand-blue" data-i18n="trustShippingTitle">توصيل عبر المغرب</h4>
+                    <p class="mt-1 text-sm leading-6 text-gray-600" data-i18n="trustShippingText">التوصيل متاح لجميع أنحاء المغرب.</p>
+                </article>
+                <article class="rounded-xl border border-gray-200 border-t-2 border-t-brand-orange bg-white p-4 sm:p-5">
+                    <h4 class="font-bold text-brand-blue" data-i18n="trustConfirmTitle">تأكيد واضح للطلب</h4>
+                    <p class="mt-1 text-sm leading-6 text-gray-600" data-i18n="trustConfirmText">نتواصل معك لمراجعة معلوماتك قبل تأكيد الطلب.</p>
+                </article>
+                <article class="rounded-xl border border-gray-200 border-t-2 border-t-brand-orange bg-white p-4 sm:p-5">
+                    <h4 class="font-bold text-brand-blue" data-i18n="trustSupportTitle">تواصل مباشر</h4>
+                    <p class="mt-1 text-sm leading-6 text-gray-600" data-i18n="trustSupportText">اسألنا عبر واتساب عن المنتج والتوفر.</p>
+                </article>
+            </section>
+
+            <section class="mb-12 rounded-2xl border border-gray-200 bg-white p-6 shadow-sm md:p-8" aria-labelledby="customer-reviews-title">
+                <div class="mx-auto max-w-2xl text-center">
+                    <h3 id="customer-reviews-title" class="text-2xl font-bold text-brand-blue" data-i18n="reviewsTitle">Avis clients</h3>
+                    <p class="mt-2 text-sm leading-6 text-gray-600" data-i18n="reviewsEmpty">Aucun avis publié pour le moment. Soyez le premier à partager votre expérience.</p>
+                    <form class="mt-6" onsubmit="submitCustomerReview(event)">
+                        <fieldset>
+                            <legend class="mb-3 font-semibold text-brand-blue" data-i18n="reviewPrompt">Votre expérience mérite quelle note ?</legend>
+                            <div class="flex justify-center gap-2" role="group" aria-label="Votre note sur cinq étoiles">
+                                <button type="button" class="review-star rounded p-1 text-3xl text-gray-300 transition hover:scale-110 focus:outline-none focus:ring-2 focus:ring-brand-orange" data-rating="1" aria-label="1 étoile" aria-pressed="false" onclick="setCustomerRating(1)"><i class="fa-regular fa-star" aria-hidden="true"></i></button>
+                                <button type="button" class="review-star rounded p-1 text-3xl text-gray-300 transition hover:scale-110 focus:outline-none focus:ring-2 focus:ring-brand-orange" data-rating="2" aria-label="2 étoiles" aria-pressed="false" onclick="setCustomerRating(2)"><i class="fa-regular fa-star" aria-hidden="true"></i></button>
+                                <button type="button" class="review-star rounded p-1 text-3xl text-gray-300 transition hover:scale-110 focus:outline-none focus:ring-2 focus:ring-brand-orange" data-rating="3" aria-label="3 étoiles" aria-pressed="false" onclick="setCustomerRating(3)"><i class="fa-regular fa-star" aria-hidden="true"></i></button>
+                                <button type="button" class="review-star rounded p-1 text-3xl text-gray-300 transition hover:scale-110 focus:outline-none focus:ring-2 focus:ring-brand-orange" data-rating="4" aria-label="4 étoiles" aria-pressed="false" onclick="setCustomerRating(4)"><i class="fa-regular fa-star" aria-hidden="true"></i></button>
+                                <button type="button" class="review-star rounded p-1 text-3xl text-gray-300 transition hover:scale-110 focus:outline-none focus:ring-2 focus:ring-brand-orange" data-rating="5" aria-label="5 étoiles" aria-pressed="false" onclick="setCustomerRating(5)"><i class="fa-regular fa-star" aria-hidden="true"></i></button>
+                            </div>
+                        </fieldset>
+                        <label for="customer-review-text" class="sr-only" data-i18n="reviewCommentLabel">Votre commentaire (facultatif)</label>
+                        <textarea id="customer-review-text" maxlength="1000" rows="3" class="mt-4 w-full rounded-lg border border-gray-300 p-3 text-start text-sm focus:border-brand-orange focus:outline-none focus:ring-2 focus:ring-red-100" data-i18n-placeholder="reviewCommentPlaceholder" placeholder="Partagez votre expérience (facultatif)"></textarea>
+                        <p id="customer-review-status" class="mt-3 hidden text-sm text-red-700" role="status" aria-live="polite"></p>
+                        <button type="submit" class="mt-4 rounded-md bg-brand-orange px-6 py-3 font-bold text-white transition hover:brightness-95" data-i18n="reviewSubmit">Partager mon avis sur WhatsApp</button>
+                    </form>
+                </div>
+            </section>
+
+            <!-- Brands Section -->
+            <section class="mb-8">
+                <h3 class="text-xl font-bold mb-6 border-b-2 border-brand-orange inline-block pb-1" data-i18n="brands">علاماتنا التجارية</h3>
+                <div class="flex flex-wrap items-center gap-x-10 gap-y-4 rounded-xl border border-gray-200 bg-white p-6 font-semibold text-gray-500">
+                    <span>Samsung</span><span>Apple</span><span>Xiaomi</span><span>HP</span><span>Lenovo</span><span>Oppo</span><span>JBL</span><span>LG</span>
+                </div>
+            </section>
+        </div>
+
+        <!-- ALL PRODUCTS TAB -->
+        <div id="tab-catalogue" class="tab-content hidden">
+            <h2 class="mb-2 text-2xl font-bold text-brand-blue" data-i18n="allProducts">جميع المنتجات</h2>
+            <p class="mb-6 text-gray-600" data-i18n="catalogDescription">اختر منتجاً للاطلاع على التفاصيل وإتمام الطلب.</p>
+            <div id="all-products-container" class="grid grid-cols-2 gap-4 md:grid-cols-3 md:gap-6 lg:grid-cols-4"></div>
+        </div>
+
+        <!-- TÉLÉPHONES TAB -->
+        <div id="tab-telephones" class="tab-content hidden">
+            <h2 class="text-2xl font-bold mb-6" data-i18n="phones">الهواتف</h2>
+            <div id="telephones-products-container" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 md:gap-6">
+                <!-- Products injected via JS -->
+            </div>
+        </div>
+
+        <!-- LAPTOPS TAB -->
+        <div id="tab-laptops" class="tab-content hidden">
+            <h2 class="text-2xl font-bold mb-6" data-i18n="laptops">الحواسيب المحمولة</h2>
+            <div id="laptops-products-container" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 md:gap-6">
+                <!-- Products injected via JS -->
+            </div>
+        </div>
+
+        <!-- ÉLECTROMÉNAGERS TAB -->
+        <div id="tab-electromenagers" class="tab-content hidden">
+            <h2 class="text-2xl font-bold mb-6" data-i18n="appliances">الأجهزة المنزلية</h2>
+            <div id="electromenagers-products-container" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 md:gap-6">
+                <!-- Products injected via JS -->
+            </div>
+        </div>
+        
+        <!-- ACCESSOIRES TAB -->
+        <div id="tab-accessoires" class="tab-content hidden">
+            <h2 class="mb-2 text-2xl font-bold text-brand-blue" data-i18n="accessories">الإكسسوارات</h2>
+            <p class="mb-6 text-gray-600" data-i18n="accessoriesDescription">سماعات وشواحن وإكسسوارات للاستعمال اليومي.</p>
+            <div id="accessoires-products-container" class="grid grid-cols-2 gap-4 md:grid-cols-3 md:gap-6 lg:grid-cols-4"></div>
+        </div>
+
+        <!-- TV TAB -->
+        <div id="tab-televiseurs" class="tab-content hidden">
+            <h2 class="mb-2 text-2xl font-bold text-brand-blue" data-i18n="tvs">التلفزيونات</h2>
+            <p class="mb-6 text-gray-600" data-i18n="tvDescription">شاشات مناسبة لتجهيز منزلك.</p>
+            <div id="televiseurs-products-container" class="grid grid-cols-2 gap-4 md:grid-cols-3 md:gap-6 lg:grid-cols-4"></div>
+        </div>
+
+    </main>
+
+    <!-- Direct order form -->
+    <div id="checkout-modal" class="fixed inset-0 z-[100] hidden items-start sm:items-center justify-center bg-black/60 p-2 sm:p-4" aria-hidden="true">
+        <section class="relative w-full max-w-xl max-h-[94vh] overflow-y-auto rounded-2xl bg-white p-4 sm:p-6 shadow-2xl md:p-8" role="dialog" aria-modal="true" aria-labelledby="checkout-title">
+            <button type="button" onclick="closeCheckout()" class="modal-close absolute right-4 top-4 rounded-md px-3 py-2 text-sm font-medium text-gray-600 hover:bg-gray-100" aria-label="إغلاق" data-i18n="close">
+                إغلاق
+            </button>
+            <h2 id="checkout-title" class="mb-2 text-2xl font-bold text-brand-blue" data-i18n="orderTitle">إتمام الطلب</h2>
+            <p class="mb-5 text-sm text-gray-600" data-i18n="orderInstructions">أدخل معلوماتك وسنتواصل معك لتأكيد الطلب.</p>
+            <div id="order-summary" class="mb-5 rounded-lg bg-blue-50 p-4 text-sm text-gray-800"></div>
+            <form id="checkout-form" class="space-y-4">
+                <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                    <label class="block text-sm font-medium text-gray-700"><span data-i18n="firstName">الاسم الشخصي</span>
+                        <input name="firstName" autocomplete="given-name" required maxlength="80" class="mt-1 w-full rounded-md border border-gray-300 px-3 py-2 text-base font-normal focus:border-brand-blue focus:outline-none focus:ring-2 focus:ring-blue-200">
+                    </label>
+                    <label class="block text-sm font-medium text-gray-700"><span data-i18n="lastName">النسب</span>
+                        <input name="lastName" autocomplete="family-name" required maxlength="80" class="mt-1 w-full rounded-md border border-gray-300 px-3 py-2 text-base font-normal focus:border-brand-blue focus:outline-none focus:ring-2 focus:ring-blue-200">
+                    </label>
+                </div>
+                <label class="block text-sm font-medium text-gray-700"><span data-i18n="phone">رقم الهاتف</span>
+                    <input name="phone" type="tel" autocomplete="tel" inputmode="tel" required maxlength="24" placeholder="06 00 00 00 00" class="mt-1 w-full rounded-md border border-gray-300 px-3 py-2 text-base font-normal focus:border-brand-blue focus:outline-none focus:ring-2 focus:ring-blue-200">
+                </label>
+                <label class="block text-sm font-medium text-gray-700"><span data-i18n="address">عنوان التوصيل</span>
+                    <textarea name="address" autocomplete="street-address" required maxlength="500" rows="3" data-i18n-placeholder="addressPlaceholder" placeholder="الشارع، الحي، المدينة" class="mt-1 w-full rounded-md border border-gray-300 px-3 py-2 text-base font-normal focus:border-brand-blue focus:outline-none focus:ring-2 focus:ring-blue-200"></textarea>
+                </label>
+                <fieldset>
+                    <legend class="mb-2 text-sm font-medium text-gray-700">Mode de livraison</legend>
+                    <div id="delivery-options" class="grid gap-2"></div>
+                </fieldset>
+                <p id="checkout-message" class="hidden rounded-md px-3 py-2 text-sm" role="status" aria-live="polite"></p>
+                <div class="flex flex-col-reverse gap-3 pt-2 sm:flex-row sm:justify-end">
+                    <button type="button" onclick="closeCheckout()" class="rounded-md border border-gray-300 px-5 py-2.5 font-medium text-gray-700 hover:bg-gray-50" data-i18n="cancel">إلغاء</button>
+                    <button id="submit-order-button" type="submit" class="rounded-md bg-brand-orange px-5 py-2.5 font-bold text-white hover:brightness-95 disabled:cursor-not-allowed disabled:opacity-60">
+                        <i class="fa-solid fa-paper-plane mr-2" aria-hidden="true"></i><span data-i18n="sendOrder">إرسال الطلب</span>
+                    </button>
+                </div>
+            </form>
+        </section>
+    </div>
+
+    <!-- Product details -->
+    <div id="product-detail-modal" class="fixed inset-0 z-[90] hidden items-center justify-center bg-black/60 p-4" aria-hidden="true">
+        <section class="relative grid w-full max-w-3xl max-h-[92vh] gap-4 sm:gap-6 overflow-y-auto rounded-2xl bg-white p-4 sm:p-6 shadow-2xl md:grid-cols-2 md:p-8" role="dialog" aria-modal="true" aria-labelledby="detail-title">
+            <button type="button" onclick="closeProductDetails()" class="modal-close absolute right-4 top-4 rounded-md px-3 py-2 text-sm font-medium text-gray-600 hover:bg-gray-100" aria-label="إغلاق" data-i18n="close">إغلاق</button>
+            <div class="mt-8 min-w-0 md:mt-0">
+                <div class="relative">
+                    <img id="detail-image" alt="" class="aspect-square w-full rounded-xl bg-gray-50 object-contain">
+                    <button id="detail-image-previous" type="button" class="absolute left-2 top-1/2 hidden -translate-y-1/2 rounded-full bg-white/90 px-3 py-2 text-lg font-bold text-brand-blue shadow" aria-label="Photo précédente">‹</button>
+                    <button id="detail-image-next" type="button" class="absolute right-2 top-1/2 hidden -translate-y-1/2 rounded-full bg-white/90 px-3 py-2 text-lg font-bold text-brand-blue shadow" aria-label="Photo suivante">›</button>
+                </div>
+                <div id="detail-image-thumbnails" class="mt-3 flex flex-wrap gap-2" aria-label="Photos de l’article"></div>
+            </div>
+            <div class="flex flex-col justify-center pt-8 md:pt-0">
+                <p id="detail-brand" class="mb-2 text-sm font-semibold uppercase tracking-wide text-gray-500"></p>
+                <h2 id="detail-title" class="mb-3 pr-16 text-2xl font-bold text-brand-blue md:pr-0"></h2>
+                <div class="mb-5">
+                    <div id="detail-description" class="product-description text-sm leading-6 text-gray-600"></div>
+                    <button id="detail-description-toggle" type="button" class="mt-2 hidden text-sm font-semibold text-brand-orange underline underline-offset-4">Lire la suite</button>
+                </div>
+                <div class="mb-6">
+                    <span id="detail-old-price" class="mr-2 text-sm text-gray-400 line-through"></span>
+                    <span id="detail-price" class="text-2xl font-bold text-brand-blue"></span>
+                </div>
+                <button id="detail-order-button" type="button" class="w-full rounded-md bg-brand-orange px-5 py-3 font-bold text-white hover:brightness-95" data-i18n="addToCart">Ajouter au panier</button>
+            </div>
+        </section>
+    </div>
+
+    <a id="whatsapp-button" href="https://wa.me/212625333457" onclick="openWhatsApp(event)" target="_blank" rel="noopener" aria-label="تواصل مع AZ TECH عبر واتساب" title="تواصل مع AZ TECH عبر واتساب" class="fixed bottom-4 right-4 z-[80] flex h-14 w-14 items-center justify-center rounded-full bg-green-600 text-white shadow-lg transition duration-200 hover:scale-105 hover:bg-green-700 focus:outline-none focus:ring-4 focus:ring-green-200 sm:bottom-5 sm:right-5">
+        <i class="fab fa-whatsapp text-2xl" aria-hidden="true"></i>
+    </a>
+
+    <!-- Footer -->
+    <footer id="footer-contact" class="bg-brand-blue py-12 text-white">
+        <div class="container mx-auto px-4">
+            <div class="mb-8 grid grid-cols-1 gap-8 md:grid-cols-3">
+                <div>
+                    <div class="mb-3 flex items-center gap-2" role="img" aria-label="AZ TECH Maroc">
+                        <span class="brand-wordmark">
+                            <img src="/assets/az-symbol.png" alt="" loading="lazy">
+                            <span class="brand-wordmark-copy">TECH MAROC</span>
+                        </span>
+                    </div>
+                    <p class="max-w-sm text-sm leading-6 text-white/75" data-i18n="footerAbout">متجركم للإلكترونيات في المغرب. تصفحوا المنتجات وأرسلوا طلباتكم مباشرة.</p>
+                </div>
+                <div>
+                    <h4 class="mb-4 font-bold" data-i18n="categories">الأصناف</h4>
+                    <div class="grid grid-cols-2 gap-3 text-sm text-white/80">
+                        <button onclick="switchTab('catalogue')" class="text-start hover:text-brand-orange" data-i18n="allProducts">جميع المنتجات</button>
+                        <button onclick="switchTab('telephones')" class="text-start hover:text-brand-orange" data-i18n="phones">الهواتف</button>
+                        <button onclick="switchTab('laptops')" class="text-start hover:text-brand-orange" data-i18n="laptops">الحواسيب المحمولة</button>
+                        <button onclick="switchTab('accessoires')" class="text-start hover:text-brand-orange" data-i18n="accessories">الإكسسوارات</button>
+                        <button onclick="switchTab('televiseurs')" class="text-start hover:text-brand-orange" data-i18n="tvs">التلفزيونات</button>
+                        <button onclick="switchTab('electromenagers')" class="text-start hover:text-brand-orange" data-i18n="appliances">الأجهزة المنزلية</button>
+                    </div>
+                </div>
+                <div>
+                    <h4 class="mb-4 font-bold" data-i18n="whatsappContact">التواصل عبر واتساب</h4>
+                    <p id="footer-phone" class="mb-3 text-sm text-white/75">+212 625 333 457</p>
+                    <a id="footer-whatsapp" href="https://wa.me/212625333457" onclick="openWhatsApp(event)" target="_blank" rel="noopener" class="inline-block rounded-md bg-brand-orange px-4 py-2 font-semibold text-white hover:brightness-95" data-i18n="writeUs">Écrivez-nous</a>
+                </div>
+            </div>
+            <div class="border-t border-white/15 pt-5 text-center text-sm text-white/60">
+                <p data-i18n="copyright">&copy; 2026 AZ TECH Maroc. جميع الحقوق محفوظة.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // --- Mock Data ---
+        const products = [];
+
+        let WHATSAPP_NUMBER = (window.AZ_CONFIG && window.AZ_CONFIG.defaultWhatsapp) || '212625333457';
+        let deliveryModes = [];
+        let selectedProduct = null;
+        let detailImages = [];
+        let detailImageIndex = 0;
+        let selectedReviewRating = 0;
+        const cart = new Map();
+        let checkoutItems = [];
+        let checkoutFromCart = false;
+        const currentLanguage = 'fr';
+
+        const translations = {
+            ar: {
+                shipping: 'توصيل لجميع أنحاء المغرب', track: 'تتبع الطلب', contact: 'اتصل بنا',
+                searchPlaceholder: 'ابحث عن منتج أو علامة تجارية...', search: 'بحث',
+                quickOrder: 'طلب سريع وتوصيل لجميع أنحاء المغرب', home: 'الرئيسية',
+                allProducts: 'جميع المنتجات', phones: 'الهواتف', laptops: 'الحواسيب المحمولة',
+                accessories: 'الإكسسوارات', tvs: 'التلفزيونات', appliances: 'الأجهزة المنزلية',
+                cart: 'السلة', addToCart: 'أضف إلى السلة', finalizeOrder: 'إتمام الطلب',
+                cartEmpty: 'سلتك فارغة حالياً.', total: 'المجموع',
+                itemAdded: 'تمت إضافة المنتج إلى السلة.',
+                searchLabel: 'بحث', viewCatalog: 'عرض جميع المنتجات',
+                promotionEyebrow: 'اختيارات بأسعار مخفضة', promotions: 'عروض حصرية',
+                heroTitle: 'أفضل الأجهزة بأفضل الأسعار',
+                heroDescription: 'هواتف وحواسيب وتلفزيونات وإكسسوارات. اختر المنتج وأرسل طلبك في خطوات بسيطة.',
+                browseProducts: 'تصفح المنتجات', categories: 'الأصناف', viewAll: 'عرض الكل',
+                featured: 'منتجات مميزة', priceNote: 'يرجى تأكيد السعر والتوفر مع فريقنا.',
+                brands: 'علاماتنا التجارية', catalogDescription: 'اختر منتجاً للاطلاع على التفاصيل وإتمام الطلب.',
+                accessoriesDescription: 'سماعات وشواحن وإكسسوارات للاستعمال اليومي.',
+                tvDescription: 'شاشات مناسبة لتجهيز منزلك.', close: 'إغلاق',
+                trustTitle: 'معلومات تهمك قبل الطلب',
+                trustShippingTitle: 'توصيل عبر المغرب',
+                trustShippingText: 'التوصيل متاح لجميع أنحاء المغرب.',
+                trustConfirmTitle: 'تأكيد واضح للطلب',
+                trustConfirmText: 'نتواصل معك لمراجعة معلوماتك قبل تأكيد الطلب.',
+                trustSupportTitle: 'تواصل مباشر',
+                trustSupportText: 'اسألنا عبر واتساب عن المنتج والتوفر.',
+                reviewsTitle: 'آراء الزبناء',
+                reviewsEmpty: 'لا توجد آراء منشورة حالياً. كن أول من يشارك تجربته.',
+                reviewPrompt: 'كم تقيّم تجربتك؟',
+                reviewCommentLabel: 'تعليقك (اختياري)',
+                reviewCommentPlaceholder: 'شاركنا تجربتك (اختياري)',
+                reviewSubmit: 'شارك رأيك عبر واتساب',
+                reviewRatingRequired: 'يرجى اختيار تقييم من نجمة إلى خمس نجوم.',
+                reviewWhatsappOpened: 'سيفتح واتساب برسالتك. أرسلها لمشاركة تقييمك.',
+                orderTitle: 'إتمام الطلب', orderInstructions: 'أدخل معلوماتك وسنتواصل معك لتأكيد الطلب.',
+                firstName: 'الاسم الشخصي', lastName: 'النسب', phone: 'رقم الهاتف',
+                address: 'عنوان التوصيل', addressPlaceholder: 'الشارع، الحي، المدينة',
+                quantity: 'الكمية', cancel: 'إلغاء', sendOrder: 'إرسال الطلب',
+                sending: 'جارٍ إرسال الطلب...', orderThis: 'اطلب هذا المنتج',
+                whatsapp: 'واتساب', footerAbout: 'متجركم للإلكترونيات في المغرب. تصفحوا المنتجات وأرسلوا طلباتكم مباشرة.',
+                whatsappContact: 'التواصل عبر واتساب', writeUs: 'راسلونا',
+                copyright: '© 2026 AZ TECH Maroc. جميع الحقوق محفوظة.',
+                details: 'عرض التفاصيل', order: 'اطلب الآن',
+                noMatch: 'لم يتم العثور على منتجات. جرّب البحث بكلمات أخرى أو تواصل معنا عبر واتساب.',
+                resultsFor: 'نتائج البحث عن «', resultsEnd: '»',
+                genericDescription: 'منتج من {brand} متوفر للطلب لدى AZ TECH.',
+                fallbackDescription: {
+                    13: 'هاتف Samsung Galaxy A55 5G.', 14: 'هاتف iPhone 13 بسعة تخزين 128 جيجابايت.',
+                    15: 'حاسوب محمول Dell Latitude 5420.', 16: 'حاسوب محمول Lenovo IdeaPad Slim 3.',
+                    17: 'سماعات لاسلكية Redmi Buds 5.', 18: 'سماعات JBL Tune 520BT تعمل بالبلوتوث.',
+                    19: 'شاحن Samsung USB-C بقدرة 25 واط.', 20: 'ساعة ذكية X8 بشاشة لمس.',
+                    21: 'تلفزيون Samsung Crystal UHD بحجم 55 بوصة.',
+                    22: 'تلفزيون TCL QLED بحجم 55 بوصة.', 23: 'تلفزيون LG UHD بحجم 50 بوصة.'
+                },
+                messages: {
+                    whatsappOpened: 'فتح واتساب برسالة الطلب. اضغط على إرسال لإتمام الطلب.',
+                    sent: 'تم إرسال الطلب',
+                    failed: 'تعذر إرسال الطلب. تحقق من اتصالك بالإنترنت ثم حاول مجدداً.',
+                    sheetsAccess: 'تعذر الوصول إلى Google Sheets. يجب ضبط تطبيق Apps Script للسماح بالوصول لأي شخص، وتشغيله بصلاحيات مالك الجدول.',
+                    whatsappGreeting: 'مرحباً AZ TECH، أريد طلب:',
+                    product: 'المنتج', quantity: 'الكمية', total: 'المجموع',
+                    name: 'الاسم', phone: 'الهاتف', address: 'العنوان'
+                },
+                title: 'AZ TECH المغرب | Aztechma.ma'
+            },
+            fr: {
+                shipping: 'Livraison partout au Maroc', track: 'Suivi de commande', contact: 'Contact',
+                searchPlaceholder: 'Cherchez un produit, une marque...', search: 'Rechercher',
+                quickOrder: 'Commande rapide et livraison partout au Maroc', home: 'Accueil',
+                allProducts: 'Tous les articles', phones: 'Téléphones', laptops: 'Ordinateurs portables',
+                accessories: 'Accessoires', tvs: 'Téléviseurs', appliances: 'Électroménager',
+                cart: 'Panier', addToCart: 'Ajouter au panier', finalizeOrder: 'Finaliser la commande',
+                cartEmpty: 'Votre panier est vide pour le moment.', total: 'Total',
+                itemAdded: 'Article ajouté au panier.',
+                searchLabel: 'Recherche', viewCatalog: 'Voir tout le catalogue',
+                promotionEyebrow: 'Une sélection à prix réduit', promotions: 'Offres du moment',
+                heroTitle: 'Le bon équipement, au bon prix.',
+                heroDescription: 'Smartphones, ordinateurs, téléviseurs et accessoires. Choisissez un article et passez commande en quelques étapes.',
+                browseProducts: 'Voir tous les articles', categories: 'Nos catégories', viewAll: 'Voir tout',
+                featured: 'Articles en vente', priceNote: 'Paiement à la livraison · Livraison partout au Maroc.',
+                brands: 'Nos marques partenaires',
+                catalogDescription: 'Choisissez un article pour voir les détails et commander.',
+                accessoriesDescription: 'Écouteurs, chargeurs et accessoires du quotidien.',
+                tvDescription: 'Des écrans pour équiper votre salon.', close: 'Fermer',
+                trustTitle: 'Informations avant votre commande',
+                trustShippingTitle: 'Livraison au Maroc',
+                trustShippingText: 'La livraison est disponible partout au Maroc.',
+                trustConfirmTitle: 'Confirmation de commande',
+                trustConfirmText: 'Nous vous contactons pour vérifier les informations avant de confirmer.',
+                trustSupportTitle: 'Contact direct',
+                trustSupportText: 'Posez-nous vos questions sur le produit et sa disponibilité via WhatsApp.',
+                reviewsTitle: 'Avis clients',
+                reviewsEmpty: 'Aucun avis publié pour le moment. Soyez le premier à partager votre expérience.',
+                reviewPrompt: 'Quelle note attribuez-vous à votre expérience ?',
+                reviewCommentLabel: 'Votre commentaire (facultatif)',
+                reviewCommentPlaceholder: 'Partagez votre expérience (facultatif)',
+                reviewSubmit: 'Partager mon avis sur WhatsApp',
+                reviewRatingRequired: 'Veuillez choisir une note de une à cinq étoiles.',
+                reviewWhatsappOpened: 'WhatsApp va s’ouvrir avec votre avis. Envoyez le message pour le partager.',
+                orderTitle: 'Commander',
+                orderInstructions: 'Remplissez vos coordonnées. Nous vous contacterons pour confirmer la commande.',
+                firstName: 'Prénom', lastName: 'Nom', phone: 'Numéro de téléphone',
+                address: 'Adresse de livraison', addressPlaceholder: 'Rue, quartier, ville',
+                quantity: 'Quantité', cancel: 'Annuler', sendOrder: 'Envoyer ma commande',
+                sending: 'Envoi en cours...', orderThis: 'Commander cet article',
+                whatsapp: 'WhatsApp',
+                footerAbout: 'Votre magasin d’électronique au Maroc. Parcourez les articles et commandez directement en ligne.',
+                whatsappContact: 'Contact WhatsApp', writeUs: 'Écrivez-nous',
+                copyright: '© 2026 AZ TECH Maroc. Tous droits réservés.',
+                details: 'Voir les détails', order: 'Commander',
+                noMatch: 'Aucun article trouvé. Essayez une autre recherche ou contactez-nous sur WhatsApp.',
+                resultsFor: 'Résultats pour « ', resultsEnd: ' »',
+                genericDescription: 'Article {brand} disponible à la commande chez AZ TECH.',
+                fallbackDescription: {}, messages: {
+                    whatsappOpened: 'WhatsApp s’est ouvert avec votre commande. Appuyez sur Envoyer pour nous la transmettre.',
+                    sent: 'Commande envoyée',
+                    failed: 'Envoi impossible. Vérifiez votre connexion puis réessayez.',
+                    sheetsAccess: 'Accès à Google Sheets refusé. Dans Apps Script, autorisez l’accès à tous et exécutez l’application avec les droits du propriétaire du tableur.',
+                    whatsappGreeting: 'Bonjour AZ TECH, je souhaite commander :',
+                    product: 'Produit', quantity: 'Quantité', total: 'Total',
+                    name: 'Nom', phone: 'Téléphone', address: 'Adresse'
+                },
+                title: 'AZ TECH Maroc | Aztechma.ma'
+            }
+        };
+
+        function t(key) {
+            return translations[currentLanguage][key];
+        }
+
+        function formatPrice(amount) {
+            const locale = currentLanguage === 'ar' ? 'ar-MA' : 'fr-MA';
+            const currencyLabel = currentLanguage === 'ar' ? 'د.م.' : 'DH';
+            return Number(amount).toLocaleString(locale) + ' ' + currencyLabel;
+        }
+
+        function productDescription(product) {
+            if (currentLanguage === 'fr') {
+                return product.description || t('genericDescription').replace('{brand}', product.brand);
+            }
+            return translations.ar.fallbackDescription[product.id]
+                || t('genericDescription').replace('{brand}', product.brand);
+        }
+
+        function productImageUrl(image) {
+            return /^https?:\/\//i.test(image) ? image : `/${String(image).replace(/^\/+/, '')}`;
+        }
+
+        function applyLanguage() {
+            document.documentElement.lang = 'fr';
+            document.documentElement.dir = 'ltr';
+            document.title = t('title');
+            document.querySelectorAll('[data-i18n]').forEach(element => {
+                const value = t(element.dataset.i18n);
+                if (value) element.textContent = value;
+            });
+            document.querySelectorAll('[data-i18n-placeholder]').forEach(element => {
+                const value = t(element.dataset.i18nPlaceholder);
+                if (value) element.placeholder = value;
+            });
+
+            document.querySelectorAll('.modal-close').forEach(button => button.setAttribute('aria-label', t('close')));
+            document.getElementById('promotions-previous').setAttribute('aria-label', 'Offre précédente');
+            document.getElementById('promotions-next').setAttribute('aria-label', 'Offre suivante');
+            document.getElementById('promotions-slider').setAttribute('aria-label', 'Articles en promotion');
+            document.getElementById('whatsapp-button').setAttribute('aria-label', 'Contacter AZ TECH sur WhatsApp');
+            document.getElementById('whatsapp-button').title = 'Contacter AZ TECH sur WhatsApp';
+
+            renderProducts();
+            if (!document.getElementById('search-results').classList.contains('hidden')) {
+                renderSearchResults(document.getElementById('search-input').value.trim());
+            }
+            const detailModal = document.getElementById('product-detail-modal');
+            if (!detailModal.classList.contains('hidden')) {
+                openProductDetails(Number(document.getElementById('detail-order-button').dataset.productId));
+            }
+            if (cart.size) updateOrderSummary();
+        }
+
+        function openWhatsApp(event, message) {
+            if (event) event.preventDefault();
+            const defaultMessage = 'Bonjour, je souhaite obtenir des informations sur les produits disponibles.';
+            const textMessage = message || defaultMessage;
+            const url = 'https://wa.me/' + WHATSAPP_NUMBER + '?text=' + encodeURIComponent(textMessage);
+            window.open(url, '_blank', 'noopener,noreferrer');
+        }
+
+        function contactOrderTracking(event) {
+            const message = 'Bonjour, je souhaite connaître le statut de ma commande.';
+            openWhatsApp(event, message);
+        }
+
+        function setCustomerRating(rating) {
+            if (!Number.isInteger(rating) || rating < 1 || rating > 5) return;
+            selectedReviewRating = rating;
+            document.querySelectorAll('.review-star').forEach(button => {
+                const isSelected = Number(button.dataset.rating) <= rating;
+                button.setAttribute('aria-pressed', String(Number(button.dataset.rating) === rating));
+                button.classList.toggle('text-brand-orange', isSelected);
+                button.classList.toggle('text-gray-300', !isSelected);
+                button.querySelector('i').className = isSelected
+                    ? 'fa-solid fa-star'
+                    : 'fa-regular fa-star';
+            });
+        }
+
+        function submitCustomerReview(event) {
+            event.preventDefault();
+            const status = document.getElementById('customer-review-status');
+            if (!selectedReviewRating) {
+                status.textContent = t('reviewRatingRequired');
+                status.classList.remove('hidden');
+                return;
+            }
+
+            const comment = document.getElementById('customer-review-text').value.trim();
+            const message = [
+                'Bonjour AZ TECH, je souhaite partager mon avis.',
+                'Note : ' + selectedReviewRating + '/5 étoiles.',
+                comment ? 'Commentaire : ' + comment : ''
+            ].filter(Boolean).join('\n');
+            status.textContent = t('reviewWhatsappOpened');
+            status.classList.remove('hidden');
+            openWhatsApp(event, message);
+        }
+
+        function openProductDetails(productId) {
+            const product = products.find(item => item.id === productId);
+            if (!product) return;
+            detailImages = Array.isArray(product.images) && product.images.length
+                ? product.images
+                : (product.img ? [product.img] : []);
+            detailImageIndex = 0;
+            renderProductDetailImages();
+            document.getElementById('detail-image').alt = product.title;
+            document.getElementById('detail-brand').textContent = product.brand;
+            document.getElementById('detail-title').textContent = product.title;
+            renderProductDescription(productDescription(product));
+            document.getElementById('detail-old-price').textContent = product.oldPrice ? formatPrice(product.oldPrice) : '';
+            document.getElementById('detail-price').textContent = formatPrice(product.price);
+            document.getElementById('detail-order-button').dataset.productId = product.id;
+            const modal = document.getElementById('product-detail-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            modal.setAttribute('aria-hidden', 'false');
+            document.body.classList.add('overflow-hidden');
+        }
+
+        function renderProductDescription(text) {
+            const box = document.getElementById('detail-description');
+            const toggle = document.getElementById('detail-description-toggle');
+            const clean = String(text || '').replace(/\r\n?/g, '\n').replace(/\n{3,}/g, '\n\n').trim();
+            box.innerHTML = clean.split(/\n\s*\n/).map(block => {
+                const lines = block.split('\n').map(line => line.trim()).filter(Boolean);
+                const bullets = lines.filter(line => /^[•*\-–]\s*/.test(line));
+                if (bullets.length && bullets.length === lines.length - 1 && !/^[•*\-–]/.test(lines[0])) {
+                    return `<p class="mt-3 font-semibold text-gray-800">${escapeHtml(lines[0])}</p><ul class="mt-1 list-disc space-y-0.5 ps-5">${lines.slice(1).map(line => `<li>${escapeHtml(line.replace(/^[•*\-–]\s*/, ''))}</li>`).join('')}</ul>`;
+                }
+                if (bullets.length === lines.length) {
+                    return `<ul class="mt-2 list-disc space-y-0.5 ps-5">${lines.map(line => `<li>${escapeHtml(line.replace(/^[•*\-–]\s*/, ''))}</li>`).join('')}</ul>`;
+                }
+                return `<p class="mt-2 first:mt-0">${lines.map(escapeHtml).join('<br>')}</p>`;
+            }).join('');
+            box.classList.add('is-collapsed');
+            toggle.textContent = 'Lire la suite';
+            requestAnimationFrame(() => {
+                const overflowing = box.scrollHeight > box.clientHeight + 4;
+                toggle.classList.toggle('hidden', !overflowing);
+                if (!overflowing) box.classList.remove('is-collapsed');
+            });
+        }
+
+        function renderProductDetailImages() {
+            const image = document.getElementById('detail-image');
+            image.src = detailImages.length ? productImageUrl(detailImages[detailImageIndex]) : '';
+            const thumbnails = document.getElementById('detail-image-thumbnails');
+            thumbnails.innerHTML = detailImages.length > 1
+                ? detailImages.map((source, index) => `
+                    <button type="button" data-detail-image-index="${index}" class="shrink-0 rounded-lg border-2 ${index === detailImageIndex ? 'border-brand-orange' : 'border-gray-200'} p-1" aria-label="Afficher la photo ${index + 1}" aria-pressed="${index === detailImageIndex}">
+                        <img src="${escapeHtml(productImageUrl(source))}" alt="" class="h-14 w-14 rounded object-contain">
+                    </button>
+                `).join('')
+                : '';
+            document.getElementById('detail-image-previous').classList.toggle('hidden', detailImages.length < 2);
+            document.getElementById('detail-image-next').classList.toggle('hidden', detailImages.length < 2);
+        }
+
+        function moveProductDetailImage(direction) {
+            if (detailImages.length < 2) return;
+            detailImageIndex = (detailImageIndex + direction + detailImages.length) % detailImages.length;
+            const product = products.find(item => item.id === Number(document.getElementById('detail-order-button').dataset.productId));
+            if (product) renderProductDetailImages();
+        }
+
+        function closeProductDetails() {
+            const modal = document.getElementById('product-detail-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            modal.setAttribute('aria-hidden', 'true');
+            document.body.classList.remove('overflow-hidden');
+        }
+
+        function addToCart(productId) {
+            const product = products.find(item => item.id === productId);
+            if (!product) return;
+            const quantity = cart.get(productId) || 0;
+            if (quantity >= 20) {
+                document.getElementById('cart-announcement').textContent = 'Maximum 20 articles par produit.';
+                return;
+            }
+            cart.set(productId, quantity + 1);
+            renderCart();
+            document.getElementById('cart-announcement').textContent = t('itemAdded') + ' ' + product.title;
+        }
+
+        function renderCart() {
+            const items = [...cart.entries()]
+                .map(([productId, quantity]) => ({
+                    product: products.find(item => item.id === productId),
+                    quantity
+                }))
+                .filter(item => item.product);
+            for (const [productId] of cart) {
+                if (!products.some(item => item.id === productId)) cart.delete(productId);
+            }
+            const count = items.reduce((sum, item) => sum + item.quantity, 0);
+            const total = items.reduce((sum, item) => sum + item.product.price * item.quantity, 0);
+            document.getElementById('mobile-cart-count').textContent = count;
+            document.getElementById('desktop-cart-count').textContent = count;
+            document.getElementById('cart-drawer-count').textContent = count;
+            document.getElementById('cart-total').textContent = formatPrice(total);
+            document.getElementById('checkout-cart-button').disabled = items.length === 0;
+            document.getElementById('cart-items').innerHTML = items.length
+                ? items.map(({ product, quantity }) => `
+                    <article class="flex gap-3 rounded-xl border border-gray-200 p-3">
+                        <img src="${escapeHtml(productImageUrl(product.img))}" alt="" class="h-16 w-16 shrink-0 rounded-lg bg-gray-50 object-contain">
+                        <div class="min-w-0 flex-1">
+                            <h3 class="line-clamp-2 text-sm font-semibold text-brand-blue">${escapeHtml(product.title)}</h3>
+                            <p class="mt-1 text-sm font-bold text-brand-orange">${formatPrice(product.price)}</p>
+                            <div class="mt-2 flex items-center justify-between gap-2">
+                                <div class="inline-flex items-center rounded-lg border border-gray-200">
+                                    <button type="button" onclick="changeCartQuantity(${product.id}, -1)" class="flex h-8 w-9 items-center justify-center text-lg text-gray-700 hover:bg-gray-100" aria-label="Diminuer la quantité">−</button>
+                                    <span class="min-w-8 text-center text-sm font-semibold" aria-label="Quantité">${quantity}</span>
+                                    <button type="button" onclick="changeCartQuantity(${product.id}, 1)" class="flex h-8 w-9 items-center justify-center text-lg text-gray-700 hover:bg-gray-100" aria-label="Augmenter la quantité">+</button>
+                                </div>
+                                <button type="button" onclick="removeFromCart(${product.id})" class="text-xs font-semibold text-red-700 underline underline-offset-2" aria-label="Retirer ${escapeHtml(product.title)} du panier">Retirer</button>
+                            </div>
+                        </div>
+                    </article>
+                `).join('')
+                : `<p class="rounded-xl bg-gray-50 p-6 text-center text-sm text-gray-500">${t('cartEmpty')}</p>`;
+        }
+
+        function changeCartQuantity(productId, change) {
+            const quantity = (cart.get(productId) || 0) + change;
+            if (quantity <= 0) cart.delete(productId);
+            else cart.set(productId, Math.min(20, quantity));
+            renderCart();
+        }
+
+        function removeFromCart(productId) {
+            cart.delete(productId);
+            renderCart();
+        }
+
+        function openDrawer(drawerId) {
+            const drawer = document.getElementById(drawerId);
+            const isCategoryDrawer = drawerId === 'category-drawer';
+            const openClass = isCategoryDrawer ? '-translate-x-full' : 'translate-x-full';
+            closeDrawers();
+            drawer.classList.remove(openClass);
+            drawer.setAttribute('aria-hidden', 'false');
+            document.getElementById('drawer-backdrop').setAttribute('aria-hidden', 'false');
+            document.body.classList.add('overflow-hidden');
+            if (isCategoryDrawer) document.getElementById('mobile-menu-button').setAttribute('aria-expanded', 'true');
+        }
+
+        function closeDrawers() {
+            document.getElementById('category-drawer').classList.add('-translate-x-full');
+            document.getElementById('cart-drawer').classList.add('translate-x-full');
+            document.getElementById('category-drawer').setAttribute('aria-hidden', 'true');
+            document.getElementById('cart-drawer').setAttribute('aria-hidden', 'true');
+            document.getElementById('drawer-backdrop').setAttribute('aria-hidden', 'true');
+            document.getElementById('mobile-menu-button').setAttribute('aria-expanded', 'false');
+            const modalOpen = ['checkout-modal', 'product-detail-modal'].some(id =>
+                !document.getElementById(id).classList.contains('hidden')
+            );
+            if (!modalOpen) document.body.classList.remove('overflow-hidden');
+        }
+
+        function toggleMobileSearch() {
+            const panel = document.getElementById('mobile-search-panel');
+            const button = document.getElementById('mobile-search-button');
+            const isOpening = panel.classList.contains('hidden');
+            panel.classList.toggle('hidden', !isOpening);
+            button.setAttribute('aria-expanded', String(isOpening));
+            if (isOpening) document.getElementById('mobile-search-input').focus();
+        }
+
+        function openOrderCheckout(items, fromCart) {
+            if (items.length === 0) return;
+            closeDrawers();
+            selectedProduct = null;
+            checkoutItems = items;
+            checkoutFromCart = fromCart;
+            const modal = document.getElementById('checkout-modal');
+            const message = document.getElementById('checkout-message');
+            document.getElementById('checkout-form').reset();
+            document.querySelectorAll('[data-order-follow]').forEach(element => element.remove());
+            const submitButton = document.getElementById('submit-order-button');
+            submitButton.classList.remove('hidden');
+            submitButton.disabled = false;
+            submitButton.querySelector('[data-i18n="sendOrder"]').textContent = t('sendOrder');
+            message.className = 'hidden rounded-md px-3 py-2 text-sm';
+            message.textContent = '';
+            updateOrderSummary();
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            modal.setAttribute('aria-hidden', 'false');
+            document.body.classList.add('overflow-hidden');
+            document.querySelector('#checkout-form [name="firstName"]').focus();
+        }
+
+        function checkoutCart() {
+            openOrderCheckout([...cart.entries()], true);
+        }
+
+        function checkoutProduct(productId) {
+            if (!products.some(product => product.id === productId)) return;
+            closeProductDetails();
+            openOrderCheckout([[productId, 1]], false);
+        }
+
+        function closeCheckout() {
+            const modal = document.getElementById('checkout-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            modal.setAttribute('aria-hidden', 'true');
+            document.body.classList.remove('overflow-hidden');
+        }
+
+        function updateOrderSummary() {
+            const items = checkoutItems
+                .map(([productId, quantity]) => ({
+                    product: products.find(item => item.id === productId),
+                    quantity
+                }))
+                .filter(item => item.product);
+            const subtotal = items.reduce((sum, item) => sum + item.product.price * item.quantity, 0);
+            const mode = selectedDeliveryMode();
+            const delivery = mode ? deliveryPrice(mode, subtotal) : 0;
+            const total = subtotal + delivery;
+            document.getElementById('order-summary').innerHTML = items.map(({ product, quantity }) => `
+                <div class="flex items-center justify-between gap-4 ${items.length > 1 ? 'border-b border-blue-100 py-2 last:border-0' : ''}">
+                    <span><strong>${escapeHtml(product.title)}</strong><br>${formatPrice(product.price)} &times; ${quantity}</span>
+                    <strong class="whitespace-nowrap text-brand-blue">${formatPrice(product.price * quantity)}</strong>
+                </div>
+            `).join('') + `
+                <div class="mt-3 flex items-center justify-between gap-4 border-t border-blue-200 pt-3">
+                    <span>Sous-total</span><span>${formatPrice(subtotal)}</span>
+                </div>
+                <div class="mt-1 flex items-center justify-between gap-4">
+                    <span>Livraison${mode ? ' · ' + escapeHtml(mode.name) : ''}</span><span>${mode ? (delivery ? formatPrice(delivery) : 'Gratuite') : '—'}</span>
+                </div>
+                <div class="mt-2 flex items-center justify-between gap-4 border-t border-blue-200 pt-2 font-bold">
+                    <span>${t('total')}</span><span>${formatPrice(total)}</span>
+                </div>`;
+            renderDeliveryOptions(subtotal);
+        }
+
+        function deliveryPrice(mode, subtotal) {
+            return mode.free_from != null && subtotal >= Number(mode.free_from) ? 0 : Number(mode.price);
+        }
+
+        function selectedDeliveryMode() {
+            const checked = document.querySelector('#delivery-options input[name="deliveryMode"]:checked');
+            const id = checked ? Number(checked.value) : (deliveryModes[0] && deliveryModes[0].id);
+            return deliveryModes.find(mode => mode.id === id) || null;
+        }
+
+        function renderDeliveryOptions(subtotal) {
+            const container = document.getElementById('delivery-options');
+            const current = selectedDeliveryMode();
+            if (!deliveryModes.length) {
+                container.innerHTML = '<p class="rounded-md bg-gray-50 p-3 text-sm text-gray-500">Livraison partout au Maroc.</p>';
+                return;
+            }
+            container.innerHTML = deliveryModes.map(mode => {
+                const price = deliveryPrice(mode, subtotal);
+                const freeHint = mode.free_from != null && price > 0
+                    ? `<span class="block text-xs text-green-700">Gratuite dès ${formatPrice(mode.free_from)}</span>` : '';
+                return `
+                <label class="delivery-option flex cursor-pointer items-start gap-3 rounded-lg border border-gray-300 p-3 hover:border-brand-orange">
+                    <input type="radio" name="deliveryMode" value="${mode.id}" ${current && current.id === mode.id ? 'checked' : ''} class="mt-1 accent-[#E5091B]" required>
+                    <span class="min-w-0 flex-1">
+                        <span class="block font-semibold text-brand-blue">${escapeHtml(mode.name)}</span>
+                        ${mode.description ? `<span class="block text-xs text-gray-500">${escapeHtml(mode.description)}</span>` : ''}
+                        ${freeHint}
+                    </span>
+                    <span class="whitespace-nowrap text-sm font-bold text-brand-blue">${price ? formatPrice(price) : 'Gratuite'}</span>
+                </label>`;
+            }).join('');
+        }
+
+        function normalizeText(value) {
+            return String(value || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
+        }
+
+        function escapeHtml(value) {
+            return String(value).replace(/[&<>"']/g, character => ({
+                '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+            })[character]);
+        }
+
+        function renderSearchResults(query, shouldScroll = false) {
+            const normalizedQuery = normalizeText(query);
+            const matches = normalizedQuery
+                ? products.filter(product => normalizeText(`${product.title} ${product.brand} ${product.category}`).includes(normalizedQuery))
+                : products;
+
+            document.querySelectorAll('.tab-content').forEach(tab => {
+                tab.classList.add('hidden');
+                tab.classList.remove('block');
+            });
+            document.querySelectorAll('.nav-link').forEach(link => {
+                link.classList.remove('text-brand-blue', 'border-b-2', 'border-brand-blue', 'font-bold', 'pb-1');
+                link.classList.add('text-gray-600');
+            });
+            document.getElementById('search-results').classList.remove('hidden');
+            document.getElementById('search-results-title').textContent = query
+                ? t('resultsFor') + query + t('resultsEnd')
+                : t('allProducts');
+            const container = document.getElementById('search-results-container');
+            container.innerHTML = matches.length
+                ? matches.map(createProductCard).join('')
+                : '<p class="col-span-full rounded-lg border border-gray-200 bg-white p-6 text-gray-600">' + t('noMatch') + '</p>';
+            if (shouldScroll) document.getElementById('search-results').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+
+        function searchProducts(event) {
+            event.preventDefault();
+            const query = event.currentTarget.querySelector('input[type="search"]').value.trim();
+            document.getElementById('search-input').value = query;
+            document.getElementById('mobile-search-input').value = query;
+            document.getElementById('mobile-search-panel').classList.add('hidden');
+            document.getElementById('mobile-search-button').setAttribute('aria-expanded', 'false');
+            renderSearchResults(query, true);
+        }
+
+        function showCheckoutMessage(message, isError = false) {
+            const element = document.getElementById('checkout-message');
+            element.className = `rounded-md px-3 py-2 text-sm ${isError ? 'bg-red-50 text-red-700' : 'bg-green-50 text-green-700'}`;
+            element.textContent = message;
+        }
+
+        function showCheckoutSuccess(message) {
+            const element = document.getElementById('checkout-message');
+            element.className = 'flex items-center justify-center gap-3 rounded-lg bg-green-50 px-4 py-4 text-base font-bold text-green-800';
+            element.replaceChildren();
+            const icon = document.createElement('span');
+            icon.className = 'checkout-success-icon flex h-10 w-10 items-center justify-center rounded-full bg-green-600 text-white';
+            icon.innerHTML = '<i class="fa-solid fa-paper-plane" aria-hidden="true"></i>';
+            const label = document.createElement('span');
+            label.textContent = message;
+            element.append(icon, label);
+        }
+
+        document.getElementById('checkout-modal').addEventListener('click', event => {
+            if (event.target.id === 'checkout-modal') closeCheckout();
+        });
+        document.getElementById('delivery-options').addEventListener('change', updateOrderSummary);
+        const ORDER_ERRORS = {
+            INVALID_PHONE: 'Numéro de téléphone invalide.',
+            INVALID_CUSTOMER: 'Veuillez remplir le prénom, le nom et l’adresse.',
+            PRODUCT_UNAVAILABLE: 'Un article n’est plus disponible. Actualisez la page puis réessayez.',
+            INVALID_DELIVERY: 'Veuillez choisir un mode de livraison.',
+            TOO_MANY_ORDERS: 'Trop de commandes en peu de temps. Contactez-nous sur WhatsApp.'
+        };
+
+        document.getElementById('checkout-form').addEventListener('submit', async event => {
+            event.preventDefault();
+            if (checkoutItems.length === 0) return;
+            const form = event.currentTarget;
+            const formData = new FormData(form);
+            const mode = selectedDeliveryMode();
+            if (!mode) { showCheckoutMessage(ORDER_ERRORS.INVALID_DELIVERY, true); return; }
+            const items = checkoutItems
+                .filter(([productId]) => products.some(item => item.id === productId))
+                .map(([productId, quantity]) => ({ productId, quantity }));
+            if (items.length === 0) return;
+
+            const submitButton = document.getElementById('submit-order-button');
+            submitButton.disabled = true;
+            submitButton.querySelector('.fa-paper-plane').classList.add('order-sending-icon');
+            submitButton.querySelector('[data-i18n="sendOrder"]').textContent = t('sending');
+            try {
+                const result = await azApi('rpc/shop_place_order', {
+                    method: 'POST',
+                    body: {
+                        p_first_name: String(formData.get('firstName')).trim(),
+                        p_last_name: String(formData.get('lastName')).trim(),
+                        p_phone: String(formData.get('phone')).trim(),
+                        p_address: String(formData.get('address')).trim(),
+                        p_delivery_mode_id: mode.id,
+                        p_items: items
+                    }
+                });
+                const customer = `${String(formData.get('firstName')).trim()} ${String(formData.get('lastName')).trim()}`;
+                form.reset();
+                showCheckoutSuccess(`${t('messages').sent} · N° ${result.id}`);
+                const whatsappText = [
+                    `Bonjour AZ TECH, je viens de passer la commande N° ${result.id}.`,
+                    ...result.items.map(item => `- ${item.title} × ${item.quantity}`),
+                    `Livraison : ${result.deliveryName}`,
+                    `Total : ${formatPrice(result.total)}`,
+                    `Nom : ${customer}`
+                ].join('\n');
+                const follow = document.createElement('a');
+                follow.href = 'https://wa.me/' + WHATSAPP_NUMBER + '?text=' + encodeURIComponent(whatsappText);
+                follow.target = '_blank';
+                follow.rel = 'noopener';
+                follow.className = 'mt-3 flex items-center justify-center gap-2 rounded-md bg-green-600 px-4 py-2.5 text-sm font-bold text-white hover:bg-green-700';
+                follow.innerHTML = '<i class="fab fa-whatsapp" aria-hidden="true"></i><span>Suivre ma commande sur WhatsApp (facultatif)</span>';
+                document.getElementById('checkout-message').after(follow);
+                follow.dataset.orderFollow = '1';
+                submitButton.classList.add('hidden');
+                if (checkoutFromCart) {
+                    cart.clear();
+                    renderCart();
+                }
+                checkoutItems = [];
+                checkoutFromCart = false;
+            } catch (error) {
+                console.error('Could not submit the order:', error);
+                showCheckoutMessage(ORDER_ERRORS[error.code] || t('messages').failed, true);
+            } finally {
+                submitButton.disabled = false;
+                submitButton.querySelector('.fa-paper-plane').classList.remove('order-sending-icon');
+                if (!submitButton.classList.contains('hidden')) {
+                    submitButton.querySelector('[data-i18n="sendOrder"]').textContent = t('sendOrder');
+                }
+            }
+        });
+
+        // --- UI Rendering ---
+        function createProductCard(product) {
+            return `
+                <article class="flex h-full flex-col rounded-xl border border-gray-200 bg-white p-3 shadow-sm transition hover:border-brand-orange hover:shadow-md md:p-4">
+                    ${product.discount ? `<span class="mb-3 w-fit rounded bg-brand-orange px-2 py-1 text-xs font-bold text-white">-${product.discount}%</span>` : '<span class="mb-3 h-6"></span>'}
+                    <button type="button" onclick="openProductDetails(${product.id})" class="block w-full text-start">
+                        <div class="mb-4 aspect-square overflow-hidden rounded-lg bg-gray-50">
+                            <img src="${escapeHtml(productImageUrl(product.img))}" alt="${escapeHtml(product.title)}" loading="lazy" class="h-full w-full object-contain transition duration-300 hover:scale-[1.03]">
+                        </div>
+                        <span class="text-xs font-semibold uppercase tracking-wide text-gray-500">${escapeHtml(product.brand)}</span>
+                        <h3 class="mt-1 min-h-12 font-semibold leading-snug text-brand-blue">${escapeHtml(product.title)}</h3>
+                        <span class="mt-3 block text-sm text-gray-400 line-through">${product.oldPrice ? formatPrice(product.oldPrice) : ''}</span>
+                        <span class="block text-xl font-bold text-brand-blue">${formatPrice(product.price)}</span>
+                        <span class="mt-2 inline-block text-sm font-semibold text-brand-blue underline underline-offset-4">${t('details')}</span>
+                    </button>
+                    <div class="mt-auto grid gap-2 pt-4">
+                        <button type="button" onclick="addToCart(${product.id})" class="flex w-full items-center justify-center gap-2 rounded-lg border-2 border-brand-orange bg-white px-3 py-2.5 font-bold text-brand-orange transition hover:bg-red-50 focus:outline-none focus:ring-2 focus:ring-red-200">
+                            <i class="fa-solid fa-cart-plus" aria-hidden="true"></i>${t('addToCart')}
+                        </button>
+                        <button type="button" onclick="checkoutProduct(${product.id})" class="flex w-full items-center justify-center gap-2 rounded-lg bg-brand-orange px-3 py-2.5 font-bold text-white transition hover:brightness-95 focus:outline-none focus:ring-2 focus:ring-red-200">
+                            <i class="fa-solid fa-bolt" aria-hidden="true"></i>${t('order')}
+                        </button>
+                    </div>
+                </article>
+            `;
+        }
+
+        function renderPromotions() {
+            const slider = document.getElementById('promotions-slider');
+            const discountedProducts = products
+                .filter(product => product.discount && product.oldPrice > product.price)
+                .sort((a, b) => b.discount - a.discount);
+            slider.innerHTML = discountedProducts.map(product => `
+                <div class="w-[72vw] max-w-[260px] shrink-0 snap-start md:w-[245px]">
+                    ${createProductCard(product)}
+                </div>
+            `).join('');
+            slider.scrollLeft = 0;
+        }
+
+        function renderProducts() {
+            const categories = {
+                telephones: 'telephones-products-container',
+                laptops: 'laptops-products-container',
+                electromenagers: 'electromenagers-products-container',
+                accessoires: 'accessoires-products-container',
+                televiseurs: 'televiseurs-products-container'
+            };
+            Object.entries(categories).forEach(([category, containerId]) => {
+                document.getElementById(containerId).innerHTML = products.filter(product => product.category === category).map(createProductCard).join('');
+            });
+            document.getElementById('all-products-container').innerHTML = products.map(createProductCard).join('');
+
+            document.getElementById('featured-products-container').innerHTML = products.slice(0, 8).map(createProductCard).join('');
+            renderPromotions();
+            renderCart();
+        }
+
+        async function azApi(path, { method = 'GET', body } = {}) {
+            const config = window.AZ_CONFIG || {};
+            const response = await fetch(`${config.supabaseUrl}/rest/v1/${path}`, {
+                method,
+                cache: 'no-store',
+                headers: {
+                    apikey: config.supabaseKey,
+                    Authorization: `Bearer ${config.supabaseKey}`,
+                    'Content-Type': 'application/json'
+                },
+                body: body ? JSON.stringify(body) : undefined
+            });
+            const data = await response.json().catch(() => null);
+            if (!response.ok) {
+                const error = new Error((data && data.message) || `HTTP ${response.status}`);
+                error.code = data && data.message;
+                throw error;
+            }
+            return data;
+        }
+
+        function toStoreProduct(row) {
+            const price = Number(row.price);
+            const oldPrice = row.old_price != null && Number(row.old_price) > price ? Number(row.old_price) : null;
+            const images = Array.isArray(row.images) ? row.images.filter(Boolean) : [];
+            return {
+                id: Number(row.id),
+                title: row.title,
+                brand: row.brand || '',
+                category: row.category,
+                price,
+                oldPrice,
+                discount: oldPrice ? Math.round((oldPrice - price) / oldPrice * 100) : 0,
+                description: row.description || '',
+                images,
+                img: images[0] || '/assets/az-symbol.png'
+            };
+        }
+
+        function applySettings(settings) {
+            const map = Object.fromEntries(settings.map(item => [item.key, item.value]));
+            const digits = String(map.whatsapp_number || '').replace(/\D/g, '');
+            if (digits.length >= 9) WHATSAPP_NUMBER = digits;
+            const display = map.store_phone_display || ('+' + WHATSAPP_NUMBER);
+            document.getElementById('footer-phone').textContent = display;
+            document.querySelectorAll('#whatsapp-button, #footer-whatsapp').forEach(link => {
+                link.href = 'https://wa.me/' + WHATSAPP_NUMBER;
+            });
+        }
+
+        async function loadManagedCatalog() {
+            if (loadManagedCatalog.pending) return;
+            loadManagedCatalog.pending = true;
+            try {
+                const [rows, modes, settings] = await Promise.all([
+                    azApi('shop_products?select=*&active=eq.true&order=sort.asc,id.desc'),
+                    azApi('shop_delivery_modes?select=*&active=eq.true&order=sort.asc,id.asc'),
+                    azApi('shop_settings?select=key,value')
+                ]);
+                products.splice(0, products.length, ...rows.map(toStoreProduct));
+                deliveryModes = modes.map(mode => ({ ...mode, id: Number(mode.id) }));
+                applySettings(settings);
+                renderProducts();
+                if (!document.getElementById('checkout-modal').classList.contains('hidden')) updateOrderSummary();
+                if (!document.getElementById('search-results').classList.contains('hidden')) {
+                    renderSearchResults(document.getElementById('search-input').value.trim());
+                }
+            } catch (error) {
+                console.error('Could not load the catalogue:', error);
+            } finally {
+                loadManagedCatalog.pending = false;
+            }
+        }
+
+        function movePromotionSlider(direction) {
+            const slider = document.getElementById('promotions-slider');
+            const card = slider.querySelector(':scope > div');
+            if (!card) return;
+            const distance = card.getBoundingClientRect().width + parseFloat(getComputedStyle(slider).gap || 0);
+            slider.scrollBy({ left: distance * direction, behavior: 'smooth' });
+        }
+
+        // --- Tab Switching Logic ---
+        function switchTab(tabId) {
+            document.getElementById('search-results').classList.add('hidden');
+            document.querySelectorAll('.tab-content').forEach(tab => {
+                tab.classList.add('hidden');
+                tab.classList.remove('block');
+            });
+
+            const activeTab = document.getElementById(`tab-${tabId}`);
+            if (activeTab) {
+                activeTab.classList.remove('hidden');
+                activeTab.classList.add('block');
+            }
+
+            document.querySelectorAll('.nav-link').forEach(link => {
+                link.classList.remove('text-brand-blue', 'border-b-2', 'border-brand-blue', 'font-bold', 'pb-1');
+                link.classList.add('text-gray-600');
+            });
+
+            const activeNav = document.getElementById(`nav-${tabId}`);
+            if (activeNav) {
+                activeNav.classList.remove('text-gray-600');
+                activeNav.classList.add('text-brand-blue', 'border-b-2', 'border-brand-blue', 'font-bold', 'pb-1');
+            }
+        }
+
+        // --- Initialization ---
+        document.addEventListener('DOMContentLoaded', () => {
+            applyLanguage();
+            renderCart();
+            loadManagedCatalog();
+            window.addEventListener('focus', loadManagedCatalog);
+            document.addEventListener('visibilitychange', () => {
+                if (document.visibilityState === 'visible') loadManagedCatalog();
+            });
+            document.getElementById('detail-description-toggle').addEventListener('click', event => {
+                const box = document.getElementById('detail-description');
+                const collapsed = box.classList.toggle('is-collapsed');
+                event.currentTarget.textContent = collapsed ? 'Lire la suite' : 'Réduire';
+            });
+            const promotionSlider = document.getElementById('promotions-slider');
+            const promotionControls = document.querySelector('[aria-labelledby="promotions-title"]');
+            let promotionTimer;
+            const stopPromotionRotation = () => window.clearInterval(promotionTimer);
+            const startPromotionRotation = () => {
+                stopPromotionRotation();
+                if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+                promotionTimer = window.setInterval(() => {
+                    const atEnd = Math.abs(promotionSlider.scrollWidth - promotionSlider.clientWidth - Math.abs(promotionSlider.scrollLeft)) < 4;
+                    movePromotionSlider(atEnd ? -1 : 1);
+                }, 5000);
+            };
+            document.getElementById('promotions-previous').addEventListener('click', () => movePromotionSlider(-1));
+            document.getElementById('promotions-next').addEventListener('click', () => movePromotionSlider(1));
+            promotionControls.addEventListener('pointerenter', stopPromotionRotation);
+            promotionControls.addEventListener('pointerleave', startPromotionRotation);
+            promotionControls.addEventListener('focusin', stopPromotionRotation);
+            promotionControls.addEventListener('focusout', event => {
+                if (!promotionControls.contains(event.relatedTarget)) startPromotionRotation();
+            });
+            startPromotionRotation();
+            document.getElementById('detail-order-button').addEventListener('click', event => {
+                const productId = Number(event.currentTarget.dataset.productId);
+                closeProductDetails();
+                addToCart(productId);
+            });
+            document.getElementById('detail-image-previous').addEventListener('click', () => moveProductDetailImage(-1));
+            document.getElementById('detail-image-next').addEventListener('click', () => moveProductDetailImage(1));
+            document.getElementById('detail-image-thumbnails').addEventListener('click', event => {
+                const button = event.target.closest('[data-detail-image-index]');
+                if (!button) return;
+                const index = Number(button.dataset.detailImageIndex);
+                if (!Number.isInteger(index) || index < 0 || index >= detailImages.length) return;
+                detailImageIndex = index;
+                const product = products.find(item => item.id === Number(document.getElementById('detail-order-button').dataset.productId));
+                if (product) renderProductDetailImages();
+            });
+            document.getElementById('checkout-cart-button').disabled = cart.size === 0;
+            document.getElementById('product-detail-modal').addEventListener('click', event => {
+                if (event.target.id === 'product-detail-modal') closeProductDetails();
+            });
+            document.addEventListener('keydown', event => {
+                if (event.key !== 'Escape') return;
+                if (!document.getElementById('product-detail-modal').classList.contains('hidden')) closeProductDetails();
+                else if (!document.getElementById('checkout-modal').classList.contains('hidden')) closeCheckout();
+                else if (document.getElementById('drawer-backdrop').getAttribute('aria-hidden') === 'false') closeDrawers();
+            });
+        });
+
+    </script>
+</body>
+</html>

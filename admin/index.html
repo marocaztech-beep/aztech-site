@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="fr">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex, nofollow">
+    <meta name="theme-color" content="#101012">
+    <title>Administration | AZ TECH Maroc</title>
+    <link rel="icon" type="image/png" href="/assets/az-symbol-small.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/assets/vendor/fontawesome/css/all.min.css">
+    <link rel="stylesheet" href="/assets/site.css">
+    <style>
+        body { font-family: Inter, sans-serif; background: #f5f5f6; }
+        button, a { -webkit-tap-highlight-color: transparent; }
+        .admin-tab[aria-current="page"] { color: #e5091b; border-color: #e5091b; background: #fff; }
+        .brand-wordmark-copy { position: relative; display: inline-block; padding-bottom: .18em; }
+        .brand-wordmark-copy::after { position: absolute; right: 0; bottom: -.02em; left: 0; height: .38em; border-bottom: 3px solid #E5091B; border-radius: 0 0 50% 50%; content: ''; transform: rotate(-3deg); }
+        .field { margin-top: .25rem; width: 100%; border-radius: .5rem; border: 1px solid #d1d5db; padding: .55rem .75rem; font-weight: 400; }
+        .field:focus { outline: none; border-color: #E5091B; box-shadow: 0 0 0 3px rgba(229, 9, 27, .15); }
+    </style>
+</head>
+<body class="min-h-screen text-gray-800">
+    <header class="border-b border-white/10 bg-brand-blue text-white">
+        <div class="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3 sm:px-6 lg:px-8">
+            <a href="/" class="flex items-center gap-3" aria-label="AZ TECH, boutique">
+                <span class="inline-flex items-center gap-1">
+                    <img src="/assets/az-symbol.png" class="h-10 w-14 object-contain" alt="">
+                    <span class="brand-wordmark-copy whitespace-nowrap font-black italic tracking-tight text-white">TECH MAROC</span>
+                </span>
+                <span class="hidden border-l border-white/20 pl-3 text-sm font-semibold text-white/80 sm:block">Espace administration</span>
+            </a>
+            <div id="admin-header-user" class="hidden items-center gap-2">
+                <button id="logout-button" type="button" class="rounded-lg border border-white/20 px-4 py-2 text-sm font-semibold transition hover:bg-white/10">Déconnexion</button>
+            </div>
+        </div>
+    </header>
+
+    <main class="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
+        <!-- Login -->
+        <section id="login-view" class="mx-auto mt-8 hidden max-w-md rounded-2xl border border-gray-200 bg-white p-6 shadow-sm sm:p-8">
+            <p class="text-sm font-semibold uppercase tracking-[0.14em] text-brand-orange">AZ TECH Maroc</p>
+            <h1 class="mt-2 text-2xl font-bold text-brand-blue">Connexion admin</h1>
+            <form id="login-form" class="mt-6 space-y-4">
+                <label class="block text-sm font-semibold text-gray-700">Nom d’utilisateur
+                    <input name="username" autocomplete="username" required class="field" value="admin">
+                </label>
+                <label class="block text-sm font-semibold text-gray-700">Mot de passe
+                    <input name="password" type="password" autocomplete="current-password" required class="field">
+                </label>
+                <p id="login-message" class="hidden rounded-lg bg-red-50 p-3 text-sm text-red-700" role="alert"></p>
+                <button type="submit" class="w-full rounded-lg bg-brand-orange px-4 py-3 font-bold text-white hover:brightness-95 disabled:opacity-60">Se connecter</button>
+            </form>
+        </section>
+
+        <!-- App -->
+        <section id="app-view" class="hidden">
+            <nav class="mb-6 flex gap-2 overflow-x-auto border-b border-gray-200" aria-label="Sections">
+                <button type="button" class="admin-tab -mb-px whitespace-nowrap rounded-t-lg border-b-2 border-transparent px-4 py-2.5 text-sm font-semibold text-gray-600" data-tab="orders"><i class="fa-solid fa-receipt mr-1"></i> Commandes <span id="new-orders-badge" class="ml-1 hidden rounded-full bg-brand-orange px-2 text-xs text-white"></span></button>
+                <button type="button" class="admin-tab -mb-px whitespace-nowrap rounded-t-lg border-b-2 border-transparent px-4 py-2.5 text-sm font-semibold text-gray-600" data-tab="products"><i class="fa-solid fa-box mr-1"></i> Produits</button>
+                <button type="button" class="admin-tab -mb-px whitespace-nowrap rounded-t-lg border-b-2 border-transparent px-4 py-2.5 text-sm font-semibold text-gray-600" data-tab="delivery"><i class="fa-solid fa-truck mr-1"></i> Livraison</button>
+                <button type="button" class="admin-tab -mb-px whitespace-nowrap rounded-t-lg border-b-2 border-transparent px-4 py-2.5 text-sm font-semibold text-gray-600" data-tab="settings"><i class="fa-brands fa-whatsapp mr-1"></i> Paramètres</button>
+                <button type="button" class="admin-tab -mb-px whitespace-nowrap rounded-t-lg border-b-2 border-transparent px-4 py-2.5 text-sm font-semibold text-gray-600" data-tab="account"><i class="fa-solid fa-user mr-1"></i> Mon compte</button>
+            </nav>
+            <p id="toast" class="fixed bottom-4 left-1/2 z-50 hidden -translate-x-1/2 rounded-lg px-4 py-3 text-sm font-semibold shadow-lg" role="status" aria-live="polite"></p>
+
+            <!-- Orders -->
+            <div id="tab-orders" class="tab-panel hidden">
+                <div class="mb-4 grid gap-3 sm:grid-cols-4">
+                    <div class="rounded-xl border border-gray-200 bg-white p-4"><p class="text-xs font-semibold uppercase text-gray-500">Nouvelles</p><p id="stat-new" class="mt-1 text-2xl font-bold text-brand-orange">0</p></div>
+                    <div class="rounded-xl border border-gray-200 bg-white p-4"><p class="text-xs font-semibold uppercase text-gray-500">Confirmées</p><p id="stat-confirmed" class="mt-1 text-2xl font-bold text-blue-700">0</p></div>
+                    <div class="rounded-xl border border-gray-200 bg-white p-4"><p class="text-xs font-semibold uppercase text-gray-500">Livrées</p><p id="stat-delivered" class="mt-1 text-2xl font-bold text-green-700">0</p></div>
+                    <div class="rounded-xl border border-gray-200 bg-white p-4"><p class="text-xs font-semibold uppercase text-gray-500">Chiffre livré</p><p id="stat-revenue" class="mt-1 text-2xl font-bold text-brand-blue">0 DH</p></div>
+                </div>
+                <div class="mb-4 flex flex-col gap-3 sm:flex-row">
+                    <input id="orders-search" type="search" placeholder="Nom, téléphone, article, adresse…" class="field mt-0 sm:max-w-sm">
+                    <select id="orders-filter" class="field mt-0 sm:w-56">
+                        <option value="">Tous les statuts</option>
+                        <option value="nouvelle">Nouvelles</option>
+                        <option value="confirmee">Confirmées</option>
+                        <option value="livree">Livrées</option>
+                        <option value="annulee">Annulées</option>
+                    </select>
+                    <button id="orders-refresh" type="button" class="rounded-lg border border-gray-300 bg-white px-4 py-2 text-sm font-semibold hover:bg-gray-50"><i class="fa-solid fa-rotate mr-1"></i> Actualiser</button>
+                </div>
+                <div id="orders-list" class="grid gap-3"></div>
+            </div>
+
+            <!-- Products -->
+            <div id="tab-products" class="tab-panel hidden">
+                <div class="mb-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+                    <input id="products-search" type="search" placeholder="Rechercher un article..." class="field mt-0 sm:max-w-sm">
+                    <div class="flex flex-wrap gap-2">
+                        <button id="import-images-button" type="button" class="rounded-lg border border-gray-300 bg-white px-4 py-2 text-sm font-semibold hover:bg-gray-50" title="Copie les photos hébergées ailleurs dans votre propre stockage">
+                            <i class="fa-solid fa-cloud-arrow-down mr-1"></i> Rapatrier les photos
+                        </button>
+                        <button id="add-product-button" type="button" class="rounded-lg bg-brand-orange px-4 py-2 text-sm font-bold text-white hover:brightness-95">+ Ajouter un article</button>
+                    </div>
+                </div>
+                <div id="products-list" class="grid gap-3"></div>
+            </div>
+
+            <!-- Delivery -->
+            <div id="tab-delivery" class="tab-panel hidden">
+                <div class="mb-4 flex items-center justify-between gap-3">
+                    <p class="text-sm text-gray-600">Les modes affichés au client au moment de commander. Laissez « Gratuite dès » vide si la livraison n’est jamais offerte.</p>
+                    <button id="add-delivery-button" type="button" class="whitespace-nowrap rounded-lg bg-brand-orange px-4 py-2 text-sm font-bold text-white hover:brightness-95">+ Ajouter un mode</button>
+                </div>
+                <div id="delivery-list" class="grid gap-3"></div>
+            </div>
+
+            <!-- Settings -->
+            <div id="tab-settings" class="tab-panel hidden">
+                <form id="settings-form" class="max-w-xl space-y-4 rounded-2xl border border-gray-200 bg-white p-6">
+                    <h2 class="text-lg font-bold text-brand-blue">Contact affiché sur le site</h2>
+                    <label class="block text-sm font-semibold text-gray-700">Numéro WhatsApp (format international, chiffres seulement)
+                        <input name="whatsapp_number" required pattern="[0-9]{9,15}" class="field" placeholder="212625333457">
+                        <span class="mt-1 block text-xs font-normal text-gray-500">Exemple : 06 25 33 34 57 → 212625333457</span>
+                    </label>
+                    <label class="block text-sm font-semibold text-gray-700">Numéro affiché dans le pied de page
+                        <input name="store_phone_display" class="field" placeholder="+212 625 333 457">
+                    </label>
+                    <label class="block text-sm font-semibold text-gray-700">E-mail (facultatif)
+                        <input name="store_email" type="email" class="field">
+                    </label>
+                    <label class="block text-sm font-semibold text-gray-700">Adresse du magasin (facultatif)
+                        <input name="store_address" class="field">
+                    </label>
+                    <button type="submit" class="rounded-lg bg-brand-orange px-5 py-2.5 font-bold text-white hover:brightness-95">Enregistrer</button>
+                </form>
+            </div>
+
+            <!-- Account -->
+            <div id="tab-account" class="tab-panel hidden">
+                <form id="password-form" class="max-w-md space-y-4 rounded-2xl border border-gray-200 bg-white p-6">
+                    <h2 class="text-lg font-bold text-brand-blue">Changer mon mot de passe</h2>
+                    <p class="text-sm text-gray-600">Connecté en tant que <strong id="account-email"></strong></p>
+                    <label class="block text-sm font-semibold text-gray-700">Nouveau mot de passe (10 caractères minimum)
+                        <input name="password" type="password" minlength="10" required autocomplete="new-password" class="field">
+                    </label>
+                    <label class="block text-sm font-semibold text-gray-700">Confirmer
+                        <input name="confirm" type="password" minlength="10" required autocomplete="new-password" class="field">
+                    </label>
+                    <button type="submit" class="rounded-lg bg-brand-orange px-5 py-2.5 font-bold text-white hover:brightness-95">Enregistrer le nouveau mot de passe</button>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <!-- Product dialog -->
+    <dialog id="product-dialog" class="w-full max-w-2xl rounded-2xl p-0 backdrop:bg-black/60">
+        <form id="product-form" method="dialog" class="max-h-[90vh] space-y-4 overflow-y-auto p-5 sm:p-7">
+            <div class="flex items-start justify-between gap-4">
+                <h2 id="product-dialog-title" class="text-xl font-extrabold text-brand-blue">Article</h2>
+                <button type="button" data-close class="rounded-lg border border-gray-200 px-3 py-2 text-sm font-semibold text-gray-600 hover:bg-gray-50">Fermer</button>
+            </div>
+            <input type="hidden" name="id">
+            <label class="block text-sm font-semibold text-gray-700">Nom de l’article<input name="title" required maxlength="200" class="field"></label>
+            <div class="grid gap-3 sm:grid-cols-2">
+                <label class="block text-sm font-semibold text-gray-700">Marque<input name="brand" maxlength="80" class="field"></label>
+                <label class="block text-sm font-semibold text-gray-700">Catégorie
+                    <select name="category" class="field">
+                        <option value="telephones">Téléphones</option><option value="laptops">Ordinateurs portables</option>
+                        <option value="accessoires">Accessoires</option><option value="televiseurs">Téléviseurs</option>
+                        <option value="electromenagers">Électroménager</option>
+                    </select>
+                </label>
+                <label class="block text-sm font-semibold text-gray-700">Prix (DH)<input name="price" type="number" min="0" step="0.01" required class="field"></label>
+                <label class="block text-sm font-semibold text-gray-700">Ancien prix (DH, facultatif)<input name="old_price" type="number" min="0" step="0.01" class="field"></label>
+            </div>
+            <label class="block text-sm font-semibold text-gray-700">Description
+                <textarea name="description" rows="9" maxlength="8000" class="field font-mono text-sm" placeholder="Paragraphe d’introduction&#10;&#10;Caractéristiques :&#10;• Point 1&#10;• Point 2&#10;&#10;Garantie : 6 mois"></textarea>
+                <span class="mt-1 block text-xs font-normal text-gray-500">Retour à la ligne = nouvelle ligne sur le site. Ligne vide = nouveau paragraphe. Une ligne qui commence par « • » ou « - » devient une puce.</span>
+            </label>
+            <div>
+                <p class="text-sm font-semibold text-gray-700">Photos <span class="font-normal text-gray-500">(la première est la photo principale)</span></p>
+                <div id="product-images" class="mt-2 flex flex-wrap gap-2"></div>
+                <label class="mt-2 inline-flex cursor-pointer items-center gap-2 rounded-lg border border-dashed border-gray-400 px-4 py-2 text-sm font-semibold text-gray-700 hover:bg-gray-50">
+                    <i class="fa-solid fa-upload"></i> Ajouter des photos
+                    <input id="product-image-input" type="file" accept="image/jpeg,image/png,image/webp" multiple class="hidden">
+                </label>
+            </div>
+            <div class="grid gap-3 sm:grid-cols-2">
+                <label class="flex items-center gap-2 text-sm font-semibold text-gray-700"><input name="active" type="checkbox" class="h-4 w-4 accent-[#E5091B]"> Visible sur le site</label>
+                <label class="block text-sm font-semibold text-gray-700">Ordre d’affichage<input name="sort" type="number" step="1" class="field"></label>
+            </div>
+            <p id="product-form-message" class="hidden rounded-lg p-3 text-sm" role="alert"></p>
+            <div class="flex flex-wrap justify-between gap-2 border-t border-gray-100 pt-4">
+                <button id="delete-product-button" type="button" class="rounded-lg border border-red-200 px-4 py-2.5 text-sm font-bold text-red-700 hover:bg-red-50">Supprimer</button>
+                <button type="submit" class="rounded-lg bg-brand-orange px-5 py-2.5 text-sm font-bold text-white hover:brightness-95 disabled:opacity-60">Enregistrer l’article</button>
+            </div>
+        </form>
+    </dialog>
+
+    <!-- Delivery dialog -->
+    <dialog id="delivery-dialog" class="w-full max-w-lg rounded-2xl p-0 backdrop:bg-black/60">
+        <form id="delivery-form" method="dialog" class="space-y-4 p-5 sm:p-7">
+            <div class="flex items-start justify-between gap-4">
+                <h2 class="text-xl font-extrabold text-brand-blue">Mode de livraison</h2>
+                <button type="button" data-close class="rounded-lg border border-gray-200 px-3 py-2 text-sm font-semibold text-gray-600 hover:bg-gray-50">Fermer</button>
+            </div>
+            <input type="hidden" name="id">
+            <label class="block text-sm font-semibold text-gray-700">Nom<input name="name" required maxlength="120" class="field" placeholder="Livraison standard"></label>
+            <label class="block text-sm font-semibold text-gray-700">Description<input name="description" maxlength="300" class="field" placeholder="Partout au Maroc · 2 à 4 jours"></label>
+            <div class="grid gap-3 sm:grid-cols-3">
+                <label class="block text-sm font-semibold text-gray-700">Prix (DH)<input name="price" type="number" min="0" step="0.01" required class="field"></label>
+                <label class="block text-sm font-semibold text-gray-700">Gratuite dès (DH)<input name="free_from" type="number" min="0" step="0.01" class="field"></label>
+                <label class="block text-sm font-semibold text-gray-700">Ordre<input name="sort" type="number" step="1" class="field"></label>
+            </div>
+            <label class="flex items-center gap-2 text-sm font-semibold text-gray-700"><input name="active" type="checkbox" class="h-4 w-4 accent-[#E5091B]"> Proposé aux clients</label>
+            <div class="flex flex-wrap justify-between gap-2 border-t border-gray-100 pt-4">
+                <button id="delete-delivery-button" type="button" class="rounded-lg border border-red-200 px-4 py-2.5 text-sm font-bold text-red-700 hover:bg-red-50">Supprimer</button>
+                <button type="submit" class="rounded-lg bg-brand-orange px-5 py-2.5 text-sm font-bold text-white hover:brightness-95">Enregistrer</button>
+            </div>
+        </form>
+    </dialog>
+
+    <!-- Order dialog -->
+    <dialog id="order-dialog" class="w-full max-w-xl rounded-2xl p-0 backdrop:bg-black/60">
+        <div class="max-h-[90vh] space-y-4 overflow-y-auto p-5 sm:p-7">
+            <div class="flex items-start justify-between gap-4">
+                <div><p class="text-xs font-bold uppercase tracking-wide text-brand-orange">Commande</p><h2 id="order-dialog-title" class="mt-1 text-xl font-extrabold text-brand-blue"></h2></div>
+                <button type="button" data-close class="rounded-lg border border-gray-200 px-3 py-2 text-sm font-semibold text-gray-600 hover:bg-gray-50">Fermer</button>
+            </div>
+            <div id="order-dialog-details" class="rounded-xl bg-gray-50 p-4 text-sm"></div>
+            <label class="block text-sm font-semibold text-gray-700">Note interne
+                <textarea id="order-note" rows="2" maxlength="1000" class="field text-sm"></textarea>
+            </label>
+            <div class="flex flex-wrap justify-end gap-2 border-t border-gray-100 pt-4">
+                <a id="order-whatsapp" target="_blank" rel="noopener" class="rounded-lg bg-green-600 px-4 py-2.5 text-sm font-bold text-white hover:bg-green-700"><i class="fa-brands fa-whatsapp mr-1"></i> Contacter le client</a>
+                <button type="button" data-status="confirmee" class="rounded-lg bg-blue-700 px-4 py-2.5 text-sm font-bold text-white hover:bg-blue-800">Confirmer</button>
+                <button type="button" data-status="livree" class="rounded-lg bg-green-700 px-4 py-2.5 text-sm font-bold text-white hover:bg-green-800">Marquer livrée</button>
+                <button type="button" data-status="annulee" class="rounded-lg border border-red-200 px-4 py-2.5 text-sm font-bold text-red-700 hover:bg-red-50">Annuler la commande</button>
+                <button type="button" data-status="nouvelle" class="rounded-lg border border-gray-300 px-4 py-2.5 text-sm font-bold text-gray-700 hover:bg-gray-50">Remettre en « nouvelle »</button>
+            </div>
+        </div>
+    </dialog>
+
+    <script src="/config.js"></script>
+    <script src="/assets/vendor/supabase/supabase.js"></script>
+    <script src="/admin/admin.js" defer></script>
+</body>
+</html>
