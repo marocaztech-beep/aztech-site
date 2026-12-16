@@ -1,6 +1,5 @@
 {
   "installCommand": "echo \"site statique\"",
-  "buildCommand": "echo \"site statique\"",
   "cleanUrls": true,
   "trailingSlash": false,
   "headers": [
