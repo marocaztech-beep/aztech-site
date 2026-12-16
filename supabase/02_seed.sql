@@ -8,8 +8,8 @@ on conflict (key) do nothing;
 
 insert into public.shop_delivery_modes (name, description, price, free_from, sort)
 select * from (values
-  ('Livraison standard', 'Partout au Maroc · 2 à 4 jours · paiement à la livraison', 35::numeric, 500::numeric, 1),
-  ('Livraison express', 'Grandes villes · 24 à 48 h · paiement à la livraison', 50::numeric, null::numeric, 2)
+  ('Livraison à Casablanca', 'Paiement à la livraison', 20::numeric, null::numeric, 1),
+  ('Livraison hors Casablanca', 'Partout au Maroc · paiement à la livraison', 35::numeric, null::numeric, 2)
 ) v(name, description, price, free_from, sort)
 where not exists (select 1 from public.shop_delivery_modes);
 
