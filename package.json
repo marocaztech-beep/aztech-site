@@ -2,7 +2,7 @@
   "name": "aztech-site",
   "private": true,
   "scripts": {
-    "build": "tailwindcss -i ./tools/site.input.css -o ./assets/site.css --minify && node tools/copy-vendor.js"
+    "css": "tailwindcss -i ./tools/site.input.css -o ./assets/site.css --minify && node tools/copy-vendor.js"
   },
   "devDependencies": {
     "@fortawesome/fontawesome-free": "6.7.2",

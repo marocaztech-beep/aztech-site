@@ -1,0 +1,7 @@
+node_modules
+tools
+supabase
+package.json
+package-lock.json
+tailwind.config.js
+README.md

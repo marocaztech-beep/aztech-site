@@ -25,7 +25,7 @@ puis copier chez le registrar du domaine les enregistrements DNS que Vercel affi
 Le CSS est compilé dans `assets/site.css`. Après une modification des classes Tailwind :
 ```
 npm install
-npm run build
+npm run css
 ```
 
 ## Base de données
