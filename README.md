@@ -6,7 +6,7 @@ projet **aztech-caisse**, tables `shop_*`.
 
 ## Ce qui se gère depuis /admin (sans toucher au code)
 - **Commandes** : confirmer, marquer livrée, annuler, contacter le client sur WhatsApp
-- **Produits** : ajouter / modifier / masquer, photos, description
+- **Produits** : ajouter / modifier / masquer, photos, description, **stock** (vide = non suivi, 0 = rupture de stock)
 - **Livraison** : modes de livraison, prix, « gratuite dès »
 - **Paramètres** : numéro WhatsApp du site
 - **Mon compte** : changer le mot de passe

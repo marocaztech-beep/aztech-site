@@ -181,6 +181,10 @@
                     <input id="product-image-input" type="file" accept="image/jpeg,image/png,image/webp" multiple class="hidden">
                 </label>
             </div>
+            <label class="block text-sm font-semibold text-gray-700">Stock (nombre de pièces)
+                <input name="stock" type="number" min="0" step="1" class="field" placeholder="Vide = stock non suivi">
+                <span class="mt-1 block text-xs font-normal text-gray-500">Laissez vide si vous ne suivez pas le stock. 0 = « Rupture de stock » sur le site. Le stock baisse tout seul à chaque commande et remonte si vous annulez la commande.</span>
+            </label>
             <div class="grid gap-3 sm:grid-cols-2">
                 <label class="flex items-center gap-2 text-sm font-semibold text-gray-700"><input name="active" type="checkbox" class="h-4 w-4 accent-[#E5091B]"> Visible sur le site</label>
                 <label class="block text-sm font-semibold text-gray-700">Ordre d’affichage<input name="sort" type="number" step="1" class="field"></label>
@@ -239,6 +243,6 @@
 
     <script src="/config.js?v=2"></script>
     <script src="/assets/vendor/supabase/supabase.js?v=2"></script>
-    <script src="/admin/admin.js?v=2" defer></script>
+    <script src="/admin/admin.js?v=3" defer></script>
 </body>
 </html>

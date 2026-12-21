@@ -402,6 +402,7 @@
                     <span id="detail-old-price" class="mr-2 text-sm text-gray-400 line-through"></span>
                     <span id="detail-price" class="text-2xl font-bold text-brand-blue"></span>
                 </div>
+                <p id="detail-stock" class="-mt-3 mb-4"></p>
                 <button id="detail-order-button" type="button" class="w-full rounded-md bg-brand-orange px-5 py-3 font-bold text-white hover:brightness-95" data-i18n="addToCart">Ajouter au panier</button>
             </div>
         </section>
@@ -703,6 +704,13 @@
             document.getElementById('detail-old-price').textContent = product.oldPrice ? formatPrice(product.oldPrice) : '';
             document.getElementById('detail-price').textContent = formatPrice(product.price);
             document.getElementById('detail-order-button').dataset.productId = product.id;
+            const detailButton = document.getElementById('detail-order-button');
+            const detailSoldOut = product.stock === 0;
+            detailButton.disabled = detailSoldOut;
+            detailButton.textContent = detailSoldOut ? 'Rupture de stock' : t('addToCart');
+            detailButton.classList.toggle('opacity-40', detailSoldOut);
+            detailButton.classList.toggle('cursor-not-allowed', detailSoldOut);
+            document.getElementById('detail-stock').innerHTML = stockBadge(product);
             const modal = document.getElementById('product-detail-modal');
             modal.classList.remove('hidden');
             modal.classList.add('flex');
@@ -764,12 +772,28 @@
             document.body.classList.remove('overflow-hidden');
         }
 
+        function quantityLimit(product) {
+            return product.stock == null ? 20 : Math.min(20, product.stock);
+        }
+
+        function stockBadge(product) {
+            if (product.stock == null) return '';
+            if (product.stock === 0) return '<span class="mt-1 block text-xs font-bold text-red-700">Rupture de stock</span>';
+            if (product.stock <= 5) return `<span class="mt-1 block text-xs font-bold text-orange-600">Plus que ${product.stock} en stock</span>`;
+            return '<span class="mt-1 block text-xs font-semibold text-green-700">En stock</span>';
+        }
+
         function addToCart(productId) {
             const product = products.find(item => item.id === productId);
             if (!product) return;
             const quantity = cart.get(productId) || 0;
-            if (quantity >= 20) {
-                document.getElementById('cart-announcement').textContent = 'Maximum 20 articles par produit.';
+            if (product.stock === 0) {
+                document.getElementById('cart-announcement').textContent = 'Cet article est en rupture de stock.';
+                return;
+            }
+            if (quantity >= quantityLimit(product)) {
+                document.getElementById('cart-announcement').textContent = product.stock != null && product.stock < 20
+                    ? `Stock disponible : ${product.stock}.` : 'Maximum 20 articles par produit.';
                 return;
             }
             cart.set(productId, quantity + 1);
@@ -817,8 +841,9 @@
 
         function changeCartQuantity(productId, change) {
             const quantity = (cart.get(productId) || 0) + change;
+            const product = products.find(item => item.id === productId);
             if (quantity <= 0) cart.delete(productId);
-            else cart.set(productId, Math.min(20, quantity));
+            else cart.set(productId, Math.min(product ? quantityLimit(product) : 20, quantity));
             renderCart();
         }
 
@@ -1038,6 +1063,7 @@
             INVALID_CUSTOMER: 'Veuillez remplir le prénom, le nom et l’adresse.',
             PRODUCT_UNAVAILABLE: 'Un article n’est plus disponible. Actualisez la page puis réessayez.',
             INVALID_DELIVERY: 'Veuillez choisir un mode de livraison.',
+            OUT_OF_STOCK: 'Stock insuffisant pour un des articles. La page a été actualisée : réduisez la quantité ou choisissez un autre article.',
             TOO_MANY_ORDERS: 'Trop de commandes en peu de temps. Contactez-nous sur WhatsApp.'
         };
 
@@ -1094,9 +1120,11 @@
                 }
                 checkoutItems = [];
                 checkoutFromCart = false;
+                loadManagedCatalog();
             } catch (error) {
                 console.error('Could not submit the order:', error);
                 showCheckoutMessage(ORDER_ERRORS[error.code] || t('messages').failed, true);
+                if (error.code === 'OUT_OF_STOCK' || error.code === 'PRODUCT_UNAVAILABLE') loadManagedCatalog();
             } finally {
                 submitButton.disabled = false;
                 submitButton.querySelector('.fa-paper-plane').classList.remove('order-sending-icon');
@@ -1108,6 +1136,7 @@
 
         // --- UI Rendering ---
         function createProductCard(product) {
+            const soldOut = product.stock === 0;
             return `
                 <article class="flex h-full flex-col rounded-xl border border-gray-200 bg-white p-3 shadow-sm transition hover:border-brand-orange hover:shadow-md md:p-4">
                     ${product.discount ? `<span class="mb-3 w-fit rounded bg-brand-orange px-2 py-1 text-xs font-bold text-white">-${product.discount}%</span>` : '<span class="mb-3 h-6"></span>'}
@@ -1119,13 +1148,14 @@
                         <h3 class="mt-1 min-h-12 font-semibold leading-snug text-brand-blue">${escapeHtml(product.title)}</h3>
                         <span class="mt-3 block text-sm text-gray-400 line-through">${product.oldPrice ? formatPrice(product.oldPrice) : ''}</span>
                         <span class="block text-xl font-bold text-brand-blue">${formatPrice(product.price)}</span>
+                        ${stockBadge(product)}
                         <span class="mt-2 inline-block text-sm font-semibold text-brand-blue underline underline-offset-4">${t('details')}</span>
                     </button>
                     <div class="mt-auto grid gap-2 pt-4">
-                        <button type="button" onclick="addToCart(${product.id})" class="flex w-full items-center justify-center gap-2 rounded-lg border-2 border-brand-orange bg-white px-3 py-2.5 font-bold text-brand-orange transition hover:bg-red-50 focus:outline-none focus:ring-2 focus:ring-red-200">
+                        <button type="button" onclick="addToCart(${product.id})" ${soldOut ? 'disabled' : ''} class="${soldOut ? 'pointer-events-none opacity-40 ' : ''}flex w-full items-center justify-center gap-2 rounded-lg border-2 border-brand-orange bg-white px-3 py-2.5 font-bold text-brand-orange transition hover:bg-red-50 focus:outline-none focus:ring-2 focus:ring-red-200">
                             <i class="fa-solid fa-cart-plus" aria-hidden="true"></i>${t('addToCart')}
                         </button>
-                        <button type="button" onclick="checkoutProduct(${product.id})" class="flex w-full items-center justify-center gap-2 rounded-lg bg-brand-orange px-3 py-2.5 font-bold text-white transition hover:brightness-95 focus:outline-none focus:ring-2 focus:ring-red-200">
+                        <button type="button" onclick="checkoutProduct(${product.id})" ${soldOut ? 'disabled' : ''} class="${soldOut ? 'pointer-events-none opacity-40 ' : ''}flex w-full items-center justify-center gap-2 rounded-lg bg-brand-orange px-3 py-2.5 font-bold text-white transition hover:brightness-95 focus:outline-none focus:ring-2 focus:ring-red-200">
                             <i class="fa-solid fa-bolt" aria-hidden="true"></i>${t('order')}
                         </button>
                     </div>
@@ -1198,6 +1228,7 @@
                 oldPrice,
                 discount: oldPrice ? Math.round((oldPrice - price) / oldPrice * 100) : 0,
                 description: row.description || '',
+                stock: row.stock == null ? null : Number(row.stock),
                 images,
                 img: images[0] || '/assets/az-symbol.png'
             };
@@ -1227,7 +1258,7 @@
                 deliveryModes = modes.map(mode => ({ ...mode, id: Number(mode.id) }));
                 applySettings(settings);
                 renderProducts();
-                if (!document.getElementById('checkout-modal').classList.contains('hidden')) updateOrderSummary();
+                if (!document.getElementById('checkout-modal').classList.contains('hidden') && checkoutItems.length) updateOrderSummary();
                 if (!document.getElementById('search-results').classList.contains('hidden')) {
                     renderSearchResults(document.getElementById('search-input').value.trim());
                 }

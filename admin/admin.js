@@ -211,7 +211,7 @@
                 <img src="${escapeHtml(p.images[0] || '/assets/az-symbol.png')}" alt="" class="h-16 w-16 shrink-0 rounded-lg bg-gray-50 object-contain">
                 <span class="min-w-0 flex-1">
                     <span class="block truncate font-semibold text-brand-blue">${escapeHtml(p.title)}</span>
-                    <span class="block text-sm text-gray-500">${escapeHtml(p.brand)} · ${CATEGORY_LABELS[p.category]}${p.active ? '' : ' · <span class="font-bold text-red-700">masqué</span>'}</span>
+                    <span class="block text-sm text-gray-500">${escapeHtml(p.brand)} · ${CATEGORY_LABELS[p.category]}${p.active ? '' : ' · <span class="font-bold text-red-700">masqué</span>'}${p.stock == null ? '' : (p.stock === 0 ? ' · <span class="font-bold text-red-700">rupture de stock</span>' : ' · stock : <strong>' + p.stock + '</strong>')}</span>
                 </span>
                 <span class="text-end">
                     ${p.old_price ? `<span class="block text-xs text-gray-400 line-through">${money(p.old_price)}</span>` : ''}
@@ -241,6 +241,7 @@
         form.description.value = product ? product.description : '';
         form.active.checked = product ? product.active : true;
         form.sort.value = product ? product.sort : 0;
+        form.stock.value = product && product.stock != null ? product.stock : '';
         state.productImages = product ? [...product.images] : [];
         $('#delete-product-button').classList.toggle('hidden', !product);
         renderProductImages();
@@ -300,6 +301,7 @@
             images: state.productImages,
             active: form.active.checked,
             sort: Number(form.sort.value || 0),
+            stock: numberOrNull(form.stock.value),
             updated_at: new Date().toISOString()
         };
         try {
