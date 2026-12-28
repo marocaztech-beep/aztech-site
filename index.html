@@ -30,9 +30,43 @@
         .brand-wordmark img { height: 2.65rem; width: 3.5rem; object-fit: contain; }
         .brand-wordmark-copy { position: relative; display: inline-block; padding-bottom: .18em; white-space: nowrap; color: #f3f4f6; font-family: 'Arial Black', Inter, sans-serif; font-size: .94rem; font-style: italic; font-weight: 900; letter-spacing: -.045em; line-height: 1; }
         .brand-wordmark-copy::after { position: absolute; right: 0; bottom: -.02em; left: 0; height: .38em; border-bottom: 3px solid #E5091B; border-radius: 0 0 50% 50%; content: ''; transform: rotate(-3deg); }
-        .category-banner-image { transform: scale(1); transition: transform .3s ease; }
-        .category-banner:hover .category-banner-image { transform: scale(1.06); }
         .hero-banner { background: radial-gradient(ellipse at 85% 15%, #252529 0%, #101012 54%, #080809 100%); }
+        /* Catégories en relief */
+        .cat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem 1rem; }
+        .cat-card { display: block; padding-top: 2.75rem; perspective: 800px; text-align: left; }
+        .cat-card:first-child { grid-column: 1 / -1; }
+        .cat-box { position: relative; display: block; height: 10rem; border-radius: 1rem; background: radial-gradient(circle at 50% 25%, rgba(255, 255, 255, .38), transparent 58%), linear-gradient(170deg, var(--a), var(--b) 78%); box-shadow: 0 8px 0 var(--c), 0 20px 24px -8px rgba(16, 16, 18, .45); transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transform-style: preserve-3d; transition: transform .25s ease-out, box-shadow .15s ease-out; }
+        .cat-card:active .cat-box { transform: translateY(6px); box-shadow: 0 2px 0 var(--c), 0 8px 12px -6px rgba(16, 16, 18, .45); }
+        .cat-card:focus-visible { outline: none; }
+        .cat-card:focus-visible .cat-box { outline: 3px solid #101012; outline-offset: 3px; }
+        .cat-photo { position: absolute; right: 0; bottom: 3.1rem; left: 0; display: flex; height: 9.4rem; align-items: flex-end; justify-content: center; transform: translateZ(45px); transform-style: preserve-3d; pointer-events: none; }
+        .cat-photo img { width: auto; max-width: 88%; height: auto; max-height: 100%; object-fit: contain; filter: drop-shadow(0 12px 9px rgba(0, 0, 0, .5)); }
+        .cat-photo .cat-back { margin-right: -1.6rem; max-height: 88%; }
+        .cat-duo .cat-back { max-width: 56%; margin-right: -1rem; }
+        .cat-duo img:last-child { max-width: 42%; max-height: 62%; }
+        .cat-wide img { margin-bottom: .6rem; }
+        .cat-name { position: absolute; right: .9rem; bottom: .7rem; left: .9rem; display: flex; min-height: 2.2rem; align-items: center; justify-content: space-between; gap: .5rem; color: #fff; font-size: 1rem; font-weight: 700; line-height: 1.1; transform: translateZ(1px); }
+        .cat-name i { font-size: .85rem; transition: transform .2s ease-out; }
+        .cat-card:hover .cat-name i { transform: translateX(4px); }
+        @keyframes cat-turn {
+            from { transform: translateY(2px) rotateY(-16deg); }
+            to { transform: translateY(-5px) rotateY(16deg); }
+        }
+        @media (prefers-reduced-motion: no-preference) {
+            .cat-photo img { animation: cat-turn 4s ease-in-out var(--d) infinite alternate; }
+        }
+        @media (min-width: 640px) {
+            .cat-grid { grid-template-columns: repeat(6, 1fr); }
+            .cat-card { grid-column: span 2; }
+            .cat-card:first-child { grid-column: span 2; }
+            .cat-card:nth-child(n+4) { grid-column: span 3; }
+        }
+        @media (min-width: 1024px) {
+            .cat-grid { grid-template-columns: repeat(5, 1fr); }
+            .cat-card:nth-child(n) { grid-column: auto; }
+            .cat-box { height: 11rem; }
+            .cat-photo { height: 10.4rem; }
+        }
         .drawer-backdrop[aria-hidden="true"] { display: none; }
         .product-description.is-collapsed { max-height: 9.5rem; overflow: hidden; -webkit-mask-image: linear-gradient(#000 65%, transparent); mask-image: linear-gradient(#000 65%, transparent); }
         .delivery-option:has(input:checked) { border-color: #E5091B; background: #fff5f5; }
@@ -49,7 +83,6 @@
         .order-sending-icon { animation: paper-plane-send .55s ease-in-out infinite alternate; }
         @media (prefers-reduced-motion: reduce) {
             .checkout-success-icon, .order-sending-icon { animation: none; }
-            .category-banner-image { transition: none; }
         }
 
         /* Quantité */
@@ -127,6 +160,52 @@
         .showcase-iphone { bottom: 38px; left: 148px; width: 112px; }
         .showcase-battery { bottom: 36px; left: 314px; width: 128px; }
         .showcase-buds { bottom: 14px; left: 48px; width: 96px; }
+        /* Bande de confiance, choix du téléphone, remise */
+        .assurance { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; margin-bottom: 2.5rem; overflow: hidden; border: 1px solid #e5e7eb; border-radius: .9rem; background: #e5e7eb; }
+        .assurance > * { display: flex; align-items: center; gap: .65rem; background: #fff; padding: .8rem .85rem; text-align: start; font-size: .82rem; font-weight: 600; line-height: 1.25; color: #101012; }
+        .assurance i { width: 24px; flex: none; text-align: center; font-size: 1.15rem; color: #E5091B; }
+        .assurance small { display: block; font-size: .72rem; font-weight: 400; color: #6b7280; }
+        .bundle-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: .4rem 1.1rem; margin-bottom: 2.5rem; border-radius: .9rem; background: #E5091B; padding: .95rem 1rem; color: #fff; font-size: 1.02rem; font-weight: 700; text-align: center; }
+        .bundle-bar.hidden, .bundle-hint.hidden, #cart-discount-line.hidden { display: none; }
+        .bundle-hint { margin-bottom: .75rem; border-radius: .5rem; background: #ecfdf5; padding: .6rem .75rem; font-size: .85rem; font-weight: 600; color: #065f46; }
+        #cart-discount-line { display: flex; justify-content: space-between; margin-bottom: .4rem; font-size: .9rem; font-weight: 600; color: #047857; }
+        .phone-picker { margin-bottom: 3rem; border-radius: 1rem; border: 1px solid #e5e7eb; background: #fff; padding: 1.25rem 1rem; }
+        .phone-picker > h3 { font-size: 1.35rem; font-weight: 700; color: #101012; }
+        .phone-choices { display: grid; grid-template-columns: 1fr 1fr; gap: .6rem; margin-top: 1rem; }
+        .phone-choices button { min-height: 60px; border: 1.5px solid #d1d5db; border-radius: .7rem; background: #fff; padding: .6rem .75rem; text-align: start; font-size: .95rem; font-weight: 700; line-height: 1.2; color: #101012; transition: border-color .15s, background-color .15s; }
+        .phone-choices button small { display: block; margin-top: .15rem; font-size: .75rem; font-weight: 400; color: #6b7280; }
+        .phone-choices button:hover { border-color: #101012; }
+        .phone-choices button:focus-visible { outline: 3px solid rgba(229, 9, 27, .35); outline-offset: 2px; }
+        .phone-choices button[aria-pressed="true"] { border-color: #E5091B; background: #fff5f5; }
+        .phone-result { margin: 1.1rem 0 .9rem; font-size: .95rem; color: #374151; }
+        .phone-help { margin-top: 1rem; font-size: .85rem; color: #6b7280; }
+        .phone-help button { font-weight: 700; color: #15803d; text-decoration: underline; text-underline-offset: 3px; }
+        .notify-button { display: flex; width: 100%; align-items: center; justify-content: center; gap: .5rem; border-radius: .5rem; background: #15803d; padding: .7rem .5rem; color: #fff; font-size: .92rem; font-weight: 700; line-height: 1.2; }
+        .notify-button:hover { background: #166534; }
+        .notify-button.hidden { display: none; }
+        .in-hand { display: grid; margin-bottom: 3rem; overflow: hidden; border-radius: 1rem; background: #101012; color: #fff; }
+        .in-hand.hidden { display: none; }
+        .in-hand img { display: block; width: 100%; height: 100%; max-height: 420px; object-fit: cover; }
+        .in-hand > div { align-self: center; padding: 1.5rem 1.25rem; }
+        .in-hand h3 { font-size: 1.5rem; font-weight: 700; line-height: 1.2; }
+        .in-hand p { margin-top: .6rem; color: rgba(255, 255, 255, .78); }
+        .shop-visit { margin-top: 1.5rem; border-top: 1px solid rgba(255, 255, 255, .18); padding-top: 1.25rem; }
+        .shop-visit h4 { font-size: 1.1rem; font-weight: 700; }
+        .shop-visit li { display: flex; gap: .75rem; margin-top: .75rem; line-height: 1.4; }
+        .shop-visit li > i { width: 1.1rem; flex: none; margin-top: .2rem; color: #FF4B59; text-align: center; }
+        .shop-visit-links { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: 1.1rem; }
+        .shop-visit-links a { display: inline-flex; min-height: 44px; align-items: center; gap: .5rem; border: 1px solid rgba(255, 255, 255, .4); border-radius: .4rem; padding: .5rem 1rem; font-weight: 600; }
+        .shop-visit-links a:hover { background: rgba(255, 255, 255, .12); }
+        .in-hand button { margin-top: 1.1rem; border-radius: .4rem; background: #E5091B; padding: .75rem 1.3rem; font-weight: 700; }
+        @media (min-width: 768px) {
+            .assurance { grid-template-columns: repeat(4, 1fr); }
+            .assurance > * { padding: 1rem 1.1rem; font-size: .92rem; }
+            .phone-picker { padding: 1.75rem; }
+            .phone-choices { grid-template-columns: repeat(4, 1fr); }
+            .in-hand { grid-template-columns: 1fr 1fr; }
+            .in-hand img { max-height: 520px; }
+            .in-hand > div { padding: 2rem 2.5rem; }
+        }
         .trust-icon { flex: none; width: 40px; text-align: center; font-size: 26px; color: #E5091B; }
         @keyframes showcase-turn { from { transform: translateY(3px) rotateY(-13deg); } to { transform: translateY(-7px) rotateY(13deg); } }
         @media (prefers-reduced-motion: no-preference) {
@@ -240,6 +319,8 @@
         </div>
         <div id="cart-items" class="flex-1 space-y-3 overflow-y-auto p-4"></div>
         <div class="border-t border-gray-200 p-4">
+            <p id="bundle-hint" class="bundle-hint hidden" aria-live="polite"></p>
+            <p id="cart-discount-line" class="hidden"><span id="cart-discount-label"></span><span id="cart-discount"></span></p>
             <div class="mb-4 flex items-center justify-between text-lg font-bold text-brand-blue">
                 <span data-i18n="total">Total</span><span id="cart-total">0 DH</span>
             </div>
@@ -287,29 +368,62 @@
                 </div>
             </div>
 
+            <div class="assurance">
+                <div><i class="fa-solid fa-truck-fast" aria-hidden="true"></i><span>Livraison partout au Maroc</span></div>
+                <div><i class="fa-solid fa-hand-holding-dollar" aria-hidden="true"></i><span>Paiement à la livraison</span></div>
+                <div><i class="fa-solid fa-shield-halved" aria-hidden="true"></i><span>Garantie 6 mois<small>sur les articles indiqués</small></span></div>
+                <button type="button" onclick="openWhatsApp(event)"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i><span>Une question ?<small>Écrivez-nous sur WhatsApp</small></span></button>
+            </div>
+
+            <p id="bundle-bar" class="bundle-bar hidden"></p>
+
+            <section class="phone-picker" aria-labelledby="phone-picker-title">
+                <h3 id="phone-picker-title">Quel téléphone avez-vous ?</h3>
+                <p class="mt-1 text-sm text-gray-600">On vous montre les câbles, chargeurs et écouteurs qui vont avec.</p>
+                <div id="phone-choices" class="phone-choices">
+                    <button type="button" data-plug="usbc" aria-pressed="false">iPhone 15 et plus récent<small>Prise USB-C</small></button>
+                    <button type="button" data-plug="lightning" aria-pressed="false">iPhone 14 et avant<small>Prise Lightning</small></button>
+                    <button type="button" data-plug="usbc" aria-pressed="false">Samsung<small>Prise USB-C</small></button>
+                    <button type="button" data-plug="usbc" aria-pressed="false">Xiaomi, Oppo, autre<small>Prise USB-C</small></button>
+                </div>
+                <p id="phone-result" class="phone-result" aria-live="polite" hidden></p>
+                <div id="phone-products" class="grid grid-cols-2 gap-4 md:grid-cols-3 md:gap-6 lg:grid-cols-4"></div>
+                <p class="phone-help">Pas sûr de votre prise ? <button type="button" onclick="openWhatsApp(event, 'Bonjour AZ TECH, je ne sais pas quel câble va avec mon téléphone. Je vous envoie une photo de la prise.')">Envoyez-nous une photo sur WhatsApp</button></p>
+            </section>
+
             <!-- Categories -->
             <section class="mb-10" aria-labelledby="categories-title">
                 <h3 id="categories-title" class="mb-5 text-center text-lg font-extrabold uppercase tracking-[0.18em] text-brand-blue sm:text-xl" data-i18n="categories">الأصناف</h3>
-                <div class="mx-auto grid max-w-5xl grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
-                    <button onclick="switchTab('telephones')" class="category-banner group flex h-24 w-full items-center overflow-hidden rounded-md bg-gradient-to-r from-teal-400 to-sky-900 text-left shadow-md transition hover:-translate-y-0.5 hover:shadow-lg focus:outline-none focus:ring-2 focus:ring-brand-orange">
-                        <span class="h-full w-[40%] shrink-0 overflow-hidden bg-transparent"><img src="assets/products/iphone-15-pro-max.jpg" alt="" loading="lazy" class="category-banner-image h-full w-full object-contain mix-blend-multiply"></span>
-                        <span class="flex-1 px-3 text-right text-lg font-extrabold italic text-white drop-shadow-md sm:text-xl" data-i18n="phones">الهواتف</span>
+                <div class="cat-grid">
+                    <button type="button" onclick="switchTab('telephones')" class="cat-card" style="--a:#14b8a6;--b:#0b3b5c;--c:#062436;--d:-0s">
+                        <span class="cat-box">
+                            <span class="cat-photo cat-tall"><img src="/assets/hero/samsung.webp" width="300" height="622" alt="" loading="lazy" class="cat-back"><img src="/assets/hero/iphone.webp" width="330" height="690" alt="" loading="lazy"></span>
+                            <span class="cat-name"><span data-i18n="phones">Téléphones</span><i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
+                        </span>
                     </button>
-                    <button onclick="switchTab('televiseurs')" class="category-banner group flex h-24 w-full items-center overflow-hidden rounded-md bg-gradient-to-r from-yellow-400 to-orange-500 text-left shadow-md transition hover:-translate-y-0.5 hover:shadow-lg focus:outline-none focus:ring-2 focus:ring-brand-orange">
-                        <span class="h-full w-[40%] shrink-0 overflow-hidden bg-transparent"><img src="assets/products/samsung-crystal-uhd-55.png" alt="" loading="lazy" class="category-banner-image h-full w-full object-contain mix-blend-multiply"></span>
-                        <span class="flex-1 px-3 text-right text-lg font-extrabold italic text-white drop-shadow-md sm:text-xl" data-i18n="tvs">التلفزيونات</span>
+                    <button type="button" onclick="switchTab('laptops')" class="cat-card" style="--a:#8b5cf6;--b:#312e81;--c:#1c1a52;--d:-1.3s">
+                        <span class="cat-box">
+                            <span class="cat-photo cat-wide"><img src="/assets/hero/laptop.webp" width="366" height="235" alt="" loading="lazy"></span>
+                            <span class="cat-name"><span data-i18n="laptops">Ordinateurs portables</span><i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
+                        </span>
                     </button>
-                    <button onclick="switchTab('laptops')" class="category-banner group flex h-24 w-full items-center overflow-hidden rounded-md bg-gradient-to-r from-violet-500 to-indigo-900 text-left shadow-md transition hover:-translate-y-0.5 hover:shadow-lg focus:outline-none focus:ring-2 focus:ring-brand-orange">
-                        <span class="h-full w-[40%] shrink-0 overflow-hidden bg-transparent"><img src="assets/products/hp-elitebook-840-g8.png" alt="" loading="lazy" class="category-banner-image h-full w-full object-contain mix-blend-multiply"></span>
-                        <span class="flex-1 px-3 text-right text-lg font-extrabold italic text-white drop-shadow-md sm:text-xl" data-i18n="laptops">الحواسيب المحمولة</span>
+                    <button type="button" onclick="switchTab('accessoires')" class="cat-card" style="--a:#06a5c9;--b:#1e3a8a;--c:#122456;--d:-2.6s">
+                        <span class="cat-box">
+                            <span class="cat-photo cat-duo"><img src="/assets/hero/powerbank.webp" width="440" height="527" alt="" loading="lazy" class="cat-back"><img src="/assets/hero/buds.webp" width="340" height="385" alt="" loading="lazy"></span>
+                            <span class="cat-name"><span data-i18n="accessories">Accessoires</span><i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
+                        </span>
                     </button>
-                    <button onclick="switchTab('accessoires')" class="category-banner group flex h-24 w-full items-center overflow-hidden rounded-md bg-gradient-to-r from-cyan-500 to-blue-900 text-left shadow-md transition hover:-translate-y-0.5 hover:shadow-lg focus:outline-none focus:ring-2 focus:ring-brand-orange">
-                        <span class="h-full w-[40%] shrink-0 overflow-hidden bg-transparent"><img src="assets/products/redmi-buds-5.jpg" alt="" loading="lazy" class="category-banner-image h-full w-full object-contain mix-blend-multiply"></span>
-                        <span class="flex-1 px-3 text-right text-lg font-extrabold italic text-white drop-shadow-md sm:text-xl" data-i18n="accessories">الإكسسوارات</span>
+                    <button type="button" onclick="switchTab('televiseurs')" class="cat-card" style="--a:#f59e0b;--b:#9a3412;--c:#5f1f0a;--d:-3.9000000000000004s">
+                        <span class="cat-box">
+                            <span class="cat-photo cat-wide"><img src="/assets/hero/tv.webp" width="560" height="357" alt="" loading="lazy"></span>
+                            <span class="cat-name"><span data-i18n="tvs">Téléviseurs</span><i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
+                        </span>
                     </button>
-                    <button onclick="switchTab('electromenagers')" class="category-banner group flex h-24 w-full items-center overflow-hidden rounded-md bg-gradient-to-r from-emerald-400 to-green-900 text-left shadow-md transition hover:-translate-y-0.5 hover:shadow-lg focus:outline-none focus:ring-2 focus:ring-brand-orange">
-                        <span class="h-full w-[40%] shrink-0 overflow-hidden bg-transparent"><img src="assets/products/delonghi-magnifica.jpg" alt="" loading="lazy" class="category-banner-image h-full w-full object-contain mix-blend-multiply"></span>
-                        <span class="flex-1 px-3 text-right text-lg font-extrabold italic text-white drop-shadow-md sm:text-xl" data-i18n="appliances">الأجهزة المنزلية</span>
+                    <button type="button" onclick="switchTab('electromenagers')" class="cat-card" style="--a:#2fbf86;--b:#14532d;--c:#0b331b;--d:-5.2s">
+                        <span class="cat-box">
+                            <span class="cat-photo cat-solo"><img src="/assets/hero/cafe.webp" width="272" height="378" alt="" loading="lazy"></span>
+                            <span class="cat-name"><span data-i18n="appliances">Électroménager</span><i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
+                        </span>
                     </button>
                 </div>
             </section>
@@ -330,6 +444,27 @@
                     </div>
                 </div>
                 <div id="promotions-slider" class="hide-scroll flex snap-x snap-mandatory gap-4 overflow-x-auto scroll-smooth pb-3" aria-label="المنتجات المخفضة" aria-live="off"></div>
+            </section>
+
+            <section id="in-hand" class="in-hand hidden">
+                <img src="/assets/power-bank-magasin.webp" width="960" height="800" loading="lazy" alt="Power banks BG-01 dans leur boîte, tenus en main dans notre magasin AZ TECH">
+                <div>
+                    <h3>Voyez la taille en vrai</h3>
+                    <p>Le Power Bank BG-01 dans sa boîte, tenu en main dans notre magasin. 10 000 mAh, avec les câbles Type-C et Lightning déjà intégrés.</p>
+                    <button type="button" onclick="openProductDetails(4)">Voir ce power bank</button>
+                    <div class="shop-visit">
+                        <h4>Venez nous voir au magasin</h4>
+                        <ul>
+                            <li><i class="fas fa-location-dot" aria-hidden="true"></i><span><span data-store-address>Boulevard Omar Ibn Al Khattab, Anassi, Casablanca</span></span></li>
+                            <li><i class="fas fa-phone" aria-hidden="true"></i><a data-store-phone href="tel:+212625333457">+212 625 333 457</a></li>
+                            <li><i class="fas fa-truck" aria-hidden="true"></i><span>Livraison partout au Maroc, paiement à la livraison</span></li>
+                        </ul>
+                        <div class="shop-visit-links">
+                            <a href="https://www.google.com/maps/search/?api=1&amp;query=AZ%20TECH%20MAROC%20Casablanca" target="_blank" rel="noopener"><i class="fas fa-route" aria-hidden="true"></i>Itinéraire</a>
+                            <a href="https://wa.me/212625333457" onclick="openWhatsApp(event)" target="_blank" rel="noopener"><i class="fab fa-whatsapp" aria-hidden="true"></i>WhatsApp</a>
+                        </div>
+                    </div>
+                </div>
             </section>
 
             <!-- Featured Products -->
@@ -518,6 +653,7 @@
                 <div id="detail-total-line" class="detail-line detail-total"><span data-i18n="total">Total</span><strong id="detail-total" class="text-xl text-brand-blue" aria-live="polite"></strong></div>
                 <button id="detail-order-button" type="button" class="w-full rounded-md bg-brand-orange px-5 py-3 font-bold text-white hover:brightness-95" data-i18n="addToCart">Ajouter au panier</button>
                 <button id="detail-order-now" type="button" class="detail-order-now" data-i18n="order">Commander</button>
+                <button id="detail-notify" type="button" class="notify-button hidden"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i>Prévenez-moi du retour</button>
             </div>
         </section>
     </div>
@@ -552,6 +688,7 @@
                 </div>
                 <div>
                     <h4 class="mb-4 font-bold" data-i18n="whatsappContact">التواصل عبر واتساب</h4>
+                    <p class="mb-3 text-sm text-white/75"><span data-store-address>Boulevard Omar Ibn Al Khattab, Anassi, Casablanca</span><br><a href="https://www.google.com/maps/search/?api=1&amp;query=AZ%20TECH%20MAROC%20Casablanca" target="_blank" rel="noopener" class="underline">Itinéraire sur Google Maps</a></p>
                     <p id="footer-phone" class="mb-3 text-sm text-white/75">+212 625 333 457</p>
                     <a id="footer-whatsapp" href="https://wa.me/212625333457" onclick="openWhatsApp(event)" target="_blank" rel="noopener" class="inline-block rounded-md bg-brand-orange px-4 py-2 font-semibold text-white hover:brightness-95" data-i18n="writeUs">Écrivez-nous</a>
                 </div>
@@ -574,6 +711,7 @@
         let selectedReviewRating = 0;
         const cart = new Map();
         const chosenQuantities = new Map();
+        const bundlePercents = { 2: 0, 3: 0 };
         const revealedCards = new Set();
         let revealObserver = null;
         let toastTimer = null;
@@ -826,8 +964,8 @@
             const detailSoldOut = product.stock === 0;
             detailButton.disabled = detailSoldOut;
             detailButton.textContent = detailSoldOut ? 'Rupture de stock' : t('addToCart');
-            detailButton.classList.toggle('opacity-40', detailSoldOut);
-            detailButton.classList.toggle('cursor-not-allowed', detailSoldOut);
+            detailButton.classList.toggle('hidden', detailSoldOut);
+            document.getElementById('detail-notify').classList.toggle('hidden', !detailSoldOut);
             document.getElementById('detail-stock').innerHTML = stockBadge(product);
             document.getElementById('detail-sold-out').classList.toggle('hidden', !detailSoldOut);
             document.getElementById('detail-image').classList.toggle('is-sold-out', detailSoldOut);
@@ -1043,6 +1181,72 @@
             });
         }
 
+        // --- Remise « 2 ou 3 articles » (réglée dans l'admin, recalculée par le serveur) ---
+        function bundlePercent(count) {
+            if (count >= 3) return Math.max(bundlePercents[2], bundlePercents[3]);
+            return count === 2 ? bundlePercents[2] : 0;
+        }
+
+        function bundleDiscount(items) {
+            const count = items.reduce((sum, item) => sum + item.quantity, 0);
+            const subtotal = items.reduce((sum, item) => sum + item.product.price * item.quantity, 0);
+            const percent = bundlePercent(count);
+            return { count, subtotal, percent, amount: Math.round(subtotal * percent / 100) };
+        }
+
+        function renderBundleBar() {
+            const two = bundlePercent(2);
+            const three = bundlePercent(3);
+            const parts = [];
+            if (two) parts.push(three > two ? `2 articles : −${two} %` : `2 articles ou plus : −${two} %`);
+            if (three > two) parts.push(`3 articles ou plus : −${three} %`);
+            const bar = document.getElementById('bundle-bar');
+            bar.innerHTML = parts.map(part => `<span>${part}</span>`).join('');
+            bar.classList.toggle('hidden', !parts.length);
+        }
+
+        function renderCartDiscount(items) {
+            const { count, subtotal, percent, amount } = bundleDiscount(items);
+            document.getElementById('cart-discount-line').classList.toggle('hidden', !amount);
+            document.getElementById('cart-discount-label').textContent = `Remise ${percent} %`;
+            document.getElementById('cart-discount').textContent = '−' + formatPrice(amount);
+            document.getElementById('cart-total').textContent = formatPrice(subtotal - amount);
+            const missing = [2, 3].find(step => step > count && bundlePercent(step) > percent);
+            const hint = document.getElementById('bundle-hint');
+            hint.classList.toggle('hidden', !count || !missing);
+            if (missing) hint.textContent = `Ajoutez encore ${missing - count} article${missing - count > 1 ? 's' : ''} et profitez de −${bundlePercent(missing)} %.`;
+        }
+
+        // --- Choix du téléphone ---
+        // Prises côté téléphone, lues dans le titre (« vers X », « + câble X »), sinon dans la description
+        function productPlugs(product) {
+            const title = normalizeText(product.title);
+            const found = text => [/lightning/.test(text) && 'lightning', /type-?c|usb-?c/.test(text) && 'usbc'].filter(Boolean);
+            const end = title.match(/vers (?:un )?(lightning|type-?c|usb-?c)/) || title.match(/cable (lightning|type-?c|usb-?c)/);
+            if (end) return found(end[1]);
+            if (/bluetooth|sans fil|power bank/.test(title + ' ' + normalizeText(product.description))) return ['lightning', 'usbc'];
+            return found(title);
+        }
+
+        function renderPhoneProducts() {
+            const choice = document.querySelector('#phone-choices [aria-pressed="true"]');
+            if (!choice) return;
+            const matches = products
+                .filter(product => product.category === 'accessoires' && productPlugs(product).includes(choice.dataset.plug))
+                .sort((a, b) => (a.stock === 0) - (b.stock === 0));
+            const result = document.getElementById('phone-result');
+            result.hidden = false;
+            result.textContent = matches.length
+                ? `${matches.length} article${matches.length > 1 ? 's' : ''} pour ${choice.firstChild.textContent.trim()} :`
+                : 'Rien pour ce téléphone en ce moment. Écrivez-nous sur WhatsApp.';
+            document.getElementById('phone-products').innerHTML = matches.map(createProductCard).join('');
+        }
+
+        function notifyWhenBack(event, productId) {
+            const product = products.find(item => item.id === productId);
+            if (product) openWhatsApp(event, `Bonjour AZ TECH, prévenez-moi quand cet article revient en stock : ${product.title}`);
+        }
+
         function renderCart() {
             const items = [...cart.entries()]
                 .map(([productId, quantity]) => ({
@@ -1054,11 +1258,10 @@
                 if (!products.some(item => item.id === productId)) cart.delete(productId);
             }
             const count = items.reduce((sum, item) => sum + item.quantity, 0);
-            const total = items.reduce((sum, item) => sum + item.product.price * item.quantity, 0);
             document.getElementById('mobile-cart-count').textContent = count;
             document.getElementById('desktop-cart-count').textContent = count;
             document.getElementById('cart-drawer-count').textContent = count;
-            document.getElementById('cart-total').textContent = formatPrice(total);
+            renderCartDiscount(items);
             document.getElementById('checkout-cart-button').disabled = items.length === 0;
             document.getElementById('cart-items').innerHTML = items.length
                 ? items.map(({ product, quantity }) => `
@@ -1178,10 +1381,11 @@
                     quantity
                 }))
                 .filter(item => item.product);
-            const subtotal = items.reduce((sum, item) => sum + item.product.price * item.quantity, 0);
+            const { subtotal, percent, amount } = bundleDiscount(items);
+            const net = subtotal - amount;
             const mode = selectedDeliveryMode();
-            const delivery = mode ? deliveryPrice(mode, subtotal) : 0;
-            const total = subtotal + delivery;
+            const delivery = mode ? deliveryPrice(mode, net) : 0;
+            const total = net + delivery;
             document.getElementById('order-summary').innerHTML = items.map(({ product, quantity }) => `
                 <div class="flex items-center justify-between gap-4 ${items.length > 1 ? 'border-b border-blue-100 py-2 last:border-0' : ''}">
                     <span><strong>${escapeHtml(product.title)}</strong><br>${formatPrice(product.price)} &times; ${quantity}</span>
@@ -1191,13 +1395,14 @@
                 <div class="mt-3 flex items-center justify-between gap-4 border-t border-blue-200 pt-3">
                     <span>Sous-total</span><span>${formatPrice(subtotal)}</span>
                 </div>
+                ${amount ? `<div class="mt-1 flex items-center justify-between gap-4 font-semibold text-green-700"><span>Remise ${percent} %</span><span>−${formatPrice(amount)}</span></div>` : ''}
                 <div class="mt-1 flex items-center justify-between gap-4">
                     <span>Livraison${mode ? ' · ' + escapeHtml(mode.name) : ''}</span><span>${mode ? (delivery ? formatPrice(delivery) : 'Gratuite') : '—'}</span>
                 </div>
                 <div class="mt-2 flex items-center justify-between gap-4 border-t border-blue-200 pt-2 font-bold">
                     <span>${t('total')}</span><span>${formatPrice(total)}</span>
                 </div>`;
-            renderDeliveryOptions(subtotal);
+            renderDeliveryOptions(net);
         }
 
         function deliveryPrice(mode, subtotal) {
@@ -1344,6 +1549,7 @@
                 const whatsappText = [
                     `Bonjour AZ TECH, je viens de passer la commande N° ${result.id}.`,
                     ...result.items.map(item => `- ${item.title} × ${item.quantity}`),
+                    ...(Number(result.discount) ? [`Remise : −${formatPrice(result.discount)}`] : []),
                     `Livraison : ${result.deliveryName}`,
                     `Total : ${formatPrice(result.total)}`,
                     `Nom : ${customer}`
@@ -1395,17 +1601,18 @@
                         ${stockBadge(product)}
                         <span class="mt-2 inline-block text-sm font-semibold text-brand-blue underline underline-offset-4">${t('details')}</span>
                     </button>
+                    ${soldOut ? `<div class="mt-auto pt-4"><button type="button" onclick="notifyWhenBack(event, ${product.id})" class="notify-button"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i>Prévenez-moi du retour</button></div>` : `
                     <div class="mt-auto grid gap-2 pt-4">
                         <div class="card-buy">
-                        ${soldOut ? '' : quantityStepper(product)}
-                        <button type="button" onclick="addFromCard(this, ${product.id})" ${soldOut ? 'disabled' : ''} aria-label="${t('addToCart')}" class="card-add ${soldOut ? 'pointer-events-none opacity-40 ' : ''}flex w-full items-center justify-center gap-2 rounded-lg border-2 border-brand-orange bg-white px-3 py-2.5 font-bold text-brand-orange transition hover:bg-red-50 focus:outline-none focus:ring-2 focus:ring-red-200">
+                        ${quantityStepper(product)}
+                        <button type="button" onclick="addFromCard(this, ${product.id})" aria-label="${t('addToCart')}" class="card-add flex w-full items-center justify-center gap-2 rounded-lg border-2 border-brand-orange bg-white px-3 py-2.5 font-bold text-brand-orange transition hover:bg-red-50 focus:outline-none focus:ring-2 focus:ring-red-200">
                             <i class="fa-solid fa-cart-plus" aria-hidden="true"></i>Ajouter
                         </button>
                         </div>
-                        <button type="button" onclick="checkoutProduct(${product.id})" ${soldOut ? 'disabled' : ''} class="${soldOut ? 'pointer-events-none opacity-40 ' : ''}flex w-full items-center justify-center gap-2 rounded-lg bg-brand-orange px-3 py-2.5 font-bold text-white transition hover:brightness-95 focus:outline-none focus:ring-2 focus:ring-red-200">
+                        <button type="button" onclick="checkoutProduct(${product.id})" class="flex w-full items-center justify-center gap-2 rounded-lg bg-brand-orange px-3 py-2.5 font-bold text-white transition hover:brightness-95 focus:outline-none focus:ring-2 focus:ring-red-200">
                             <i class="fa-solid fa-bolt" aria-hidden="true"></i>${t('order')}
                         </button>
-                    </div>
+                    </div>`}
                 </article>
             `;
         }
@@ -1438,6 +1645,8 @@
 
             document.getElementById('featured-products-container').innerHTML = products.slice(0, 8).map(createProductCard).join('');
             renderPromotions();
+            renderPhoneProducts();
+            document.getElementById('in-hand').classList.toggle('hidden', !products.some(product => product.id === 4));
             renderCart();
             revealCards();
         }
@@ -1484,10 +1693,20 @@
 
         function applySettings(settings) {
             const map = Object.fromEntries(settings.map(item => [item.key, item.value]));
+            [2, 3].forEach(step => { bundlePercents[step] = Math.min(50, Math.max(0, parseInt(map[`bundle_${step}_percent`], 10) || 0)); });
+            renderBundleBar();
             const digits = String(map.whatsapp_number || '').replace(/\D/g, '');
             if (digits.length >= 9) WHATSAPP_NUMBER = digits;
             const display = map.store_phone_display || ('+' + WHATSAPP_NUMBER);
             document.getElementById('footer-phone').textContent = display;
+            const shopPhone = document.querySelector('[data-store-phone]');
+            shopPhone.textContent = display;
+            shopPhone.href = 'tel:+' + WHATSAPP_NUMBER;
+            const address = String(map.store_address || '').trim();
+            // L'adresse saisie dans l'admin remplace celle d'origine, sauf la première version tapée en majuscules.
+            if (address && address !== 'CASABLANCA ANASI Boulevard Omar ibn AL khattab') {
+                document.querySelectorAll('[data-store-address]').forEach(el => { el.textContent = address; });
+            }
             document.querySelectorAll('#whatsapp-button, #footer-whatsapp').forEach(link => {
                 link.href = 'https://wa.me/' + WHATSAPP_NUMBER;
             });
@@ -1573,6 +1792,20 @@
                 const collapsed = box.classList.toggle('is-collapsed');
                 event.currentTarget.textContent = collapsed ? 'Lire la suite' : 'Réduire';
             });
+            if (window.matchMedia('(hover: hover) and (prefers-reduced-motion: no-preference)').matches) {
+                document.querySelectorAll('.cat-card').forEach(card => {
+                    const box = card.querySelector('.cat-box');
+                    card.addEventListener('pointermove', event => {
+                        const r = card.getBoundingClientRect();
+                        box.style.setProperty('--ry', ((event.clientX - r.left) / r.width - .5) * 22 + 'deg');
+                        box.style.setProperty('--rx', (.5 - (event.clientY - r.top) / r.height) * 16 + 'deg');
+                    });
+                    card.addEventListener('pointerleave', () => {
+                        box.style.removeProperty('--rx');
+                        box.style.removeProperty('--ry');
+                    });
+                });
+            }
             const promotionSlider = document.getElementById('promotions-slider');
             const promotionControls = document.querySelector('[aria-labelledby="promotions-title"]');
             let promotionTimer;
@@ -1597,6 +1830,15 @@
             document.getElementById('detail-order-button').addEventListener('click', event => {
                 addToCart(Number(event.currentTarget.dataset.productId), document.getElementById('detail-image'));
                 closeProductDetails();
+            });
+            document.getElementById('detail-notify').addEventListener('click', event => {
+                notifyWhenBack(event, Number(document.getElementById('detail-order-button').dataset.productId));
+            });
+            document.getElementById('phone-choices').addEventListener('click', event => {
+                const button = event.target.closest('button');
+                if (!button) return;
+                document.querySelectorAll('#phone-choices button').forEach(item => item.setAttribute('aria-pressed', String(item === button)));
+                renderPhoneProducts();
             });
             document.getElementById('detail-order-now').addEventListener('click', () => {
                 checkoutProduct(Number(document.getElementById('detail-order-button').dataset.productId));
