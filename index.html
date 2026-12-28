@@ -31,6 +31,59 @@
         .brand-wordmark-copy { position: relative; display: inline-block; padding-bottom: .18em; white-space: nowrap; color: #f3f4f6; font-family: 'Arial Black', Inter, sans-serif; font-size: .94rem; font-style: italic; font-weight: 900; letter-spacing: -.045em; line-height: 1; }
         .brand-wordmark-copy::after { position: absolute; right: 0; bottom: -.02em; left: 0; height: .38em; border-bottom: 3px solid #E5091B; border-radius: 0 0 50% 50%; content: ''; transform: rotate(-3deg); }
         .hero-banner { background: radial-gradient(ellipse at 85% 15%, #252529 0%, #101012 54%, #080809 100%); }
+        /* Livraison et garantie */
+        .info-box { margin-bottom: 1rem; scroll-margin-top: 8rem; border: 1px solid #e5e7eb; border-radius: 1rem; background: #fff; color: #101012; }
+        .info-box:last-of-type { margin-bottom: 2rem; }
+        .info-box .info-head { display: flex; align-items: center; gap: .9rem; border-radius: 1rem; padding: 1.1rem 1.25rem; list-style: none; }
+        .info-head::-webkit-details-marker { display: none; }
+        .info-head:hover { background: #fafafa; }
+        .info-head > i:first-child { width: 1.6rem; flex: none; color: #E5091B; font-size: 1.3rem; text-align: center; }
+        .info-head span { flex: 1; }
+        .info-head strong { display: block; font-size: 1.1rem; line-height: 1.3; }
+        .info-head small { display: block; margin-top: .15rem; color: #6b7280; font-size: .9rem; font-weight: 400; }
+        .info-head > i:last-child { flex: none; color: #6b7280; transition: transform .2s ease-out; }
+        .info-box[open] > .info-head > i:last-child { transform: rotate(180deg); }
+        .info-body { padding: .25rem 1.25rem 1.5rem; }
+        .info-box h4 { font-weight: 700; }
+        .info-lead { margin-top: .5rem; color: #4b5563; }
+        .info-steps { display: grid; gap: 1.1rem; margin-top: .5rem; counter-reset: step; }
+        .info-steps li { position: relative; min-height: 2.2rem; padding-left: 3.1rem; color: #4b5563; font-size: .95rem; line-height: 1.5; counter-increment: step; }
+        .info-steps li::before { position: absolute; top: 0; left: 0; display: grid; width: 2.2rem; height: 2.2rem; place-items: center; border-radius: 50%; background: #101012; color: #fff; font-weight: 700; content: counter(step); }
+        .info-steps strong { display: block; color: #101012; font-size: 1rem; }
+        .info-prices { display: grid; gap: .6rem; margin-top: 1.4rem; }
+        .info-prices > div { display: flex; align-items: center; justify-content: space-between; gap: 1rem; border-radius: .6rem; background: #f4f4f5; padding: .8rem 1rem; }
+        .info-prices dd { white-space: nowrap; color: #C40717; font-weight: 700; }
+        .info-prices small { display: block; color: #15803d; }
+        .info-durations { display: grid; grid-template-columns: 1fr 1fr; gap: .6rem; margin-top: 1.25rem; }
+        .info-durations li { display: grid; justify-items: center; gap: .3rem; border-radius: .7rem; background: #f4f4f5; padding: .9rem .5rem; text-align: center; font-size: .9rem; line-height: 1.25; }
+        .info-durations i { font-size: 1.25rem; }
+        .info-durations strong { align-self: end; color: #C40717; font-size: 1.2rem; }
+        .info-columns { display: grid; gap: 1.5rem; margin: 1.5rem 0 1.25rem; }
+        .info-list li { position: relative; margin-top: .6rem; padding-left: 1.7rem; color: #374151; font-size: .95rem; line-height: 1.5; }
+        .info-list li::before { position: absolute; top: 0; left: 0; font-family: 'Font Awesome 6 Free'; font-weight: 900; }
+        .info-list.is-yes li::before { color: #15803d; content: '\f00c'; }
+        .info-list.is-no li::before { left: .1rem; color: #C40717; content: '\f00d'; }
+        .info-box details { border-top: 1px solid #e5e7eb; }
+        .info-box summary { cursor: pointer; padding: .9rem 0; font-weight: 600; }
+        .info-box details p { max-width: 65ch; padding-bottom: 1rem; color: #4b5563; font-size: .95rem; line-height: 1.6; }
+        .info-whatsapp { display: inline-flex; min-height: 44px; align-items: center; gap: .55rem; margin-top: .75rem; border-radius: .5rem; background: #15803d; padding: .6rem 1.1rem; color: #fff; font-weight: 700; }
+        .assurance .info-more { text-decoration: underline; text-underline-offset: 2px; }
+        .detail-warranty { display: flex; flex-wrap: wrap; align-items: center; gap: .25rem .5rem; margin-bottom: 1rem; font-size: .9rem; font-weight: 600; color: #101012; }
+        .detail-warranty i { color: #E5091B; }
+        .detail-warranty button { min-height: 32px; color: #4b5563; font-weight: 500; text-decoration: underline; text-underline-offset: 3px; }
+        @media (min-width: 768px) {
+            .info-box .info-head { padding: 1.25rem 2rem; }
+            .info-body { padding: .25rem 2rem 2rem; }
+            .info-steps { grid-template-columns: repeat(2, 1fr); gap: 1.4rem 2rem; }
+            .info-prices { grid-template-columns: 1fr 1fr; }
+            .info-durations { grid-template-columns: repeat(3, 1fr); }
+            .info-columns { grid-template-columns: 1fr 1fr; gap: 2.5rem; }
+        }
+        @media (min-width: 1024px) {
+            .info-steps { grid-template-columns: repeat(4, 1fr); }
+            .info-durations { grid-template-columns: repeat(6, 1fr); }
+        }
+
         /* Catégories en relief */
         .cat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem 1rem; }
         .cat-card { display: block; padding-top: 2.75rem; perspective: 800px; text-align: left; }
@@ -369,9 +422,9 @@
             </div>
 
             <div class="assurance">
-                <div><i class="fa-solid fa-truck-fast" aria-hidden="true"></i><span>Livraison partout au Maroc</span></div>
+                <button type="button" onclick="showInfo('livraison')"><i class="fa-solid fa-truck-fast" aria-hidden="true"></i><span>Livraison partout au Maroc<small class="info-more">Comment ça marche</small></span></button>
                 <div><i class="fa-solid fa-hand-holding-dollar" aria-hidden="true"></i><span>Paiement à la livraison</span></div>
-                <div><i class="fa-solid fa-shield-halved" aria-hidden="true"></i><span>Garantie<small>sur tous les articles</small></span></div>
+                <button type="button" onclick="showInfo('garantie')"><i class="fa-solid fa-shield-halved" aria-hidden="true"></i><span>Garantie sur tous les articles<small class="info-more">Voir les conditions</small></span></button>
                 <button type="button" onclick="openWhatsApp(event)"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i><span>Une question ?<small>Écrivez-nous sur WhatsApp</small></span></button>
             </div>
 
@@ -584,6 +637,70 @@
             <div id="televiseurs-products-container" class="grid grid-cols-2 gap-4 md:grid-cols-3 md:gap-6 lg:grid-cols-4"></div>
         </div>
 
+        <details id="livraison" class="info-box">
+            <summary class="info-head"><i class="fa-solid fa-truck-fast" aria-hidden="true"></i><span><strong>Comment se passe la livraison ?</strong><small>Les étapes et les prix</small></span><i class="fa-solid fa-chevron-down" aria-hidden="true"></i></summary>
+            <div class="info-body">
+            <ol class="info-steps">
+                <li><strong>Vous commandez</strong>Sur le site ou sur WhatsApp, avec votre nom, votre téléphone et votre adresse.</li>
+                <li><strong>On vous contacte</strong>Nous confirmons avec vous l’article, l’adresse et le prix total avant l’envoi.</li>
+                <li><strong>On vous livre</strong>À Casablanca et partout au Maroc.</li>
+                <li><strong>Vous payez à la réception</strong>Rien à payer en ligne.</li>
+            </ol>
+            <dl id="delivery-prices" class="info-prices">
+                <div><dt>Livraison à Casablanca</dt><dd>20 DH</dd></div>
+                <div><dt>Livraison hors Casablanca</dt><dd>35 DH</dd></div>
+            </dl>
+            </div>
+        </details>
+
+        <details id="garantie" class="info-box">
+            <summary class="info-head"><i class="fa-solid fa-shield-halved" aria-hidden="true"></i><span><strong>C’est quoi la garantie AZ TECH MAROC ?</strong><small>Les durées et les conditions</small></span><i class="fa-solid fa-chevron-down" aria-hidden="true"></i></summary>
+            <div class="info-body">
+            <p class="info-lead">Tous nos articles sont garantis. La garantie commence à la date d’achat.</p>
+            <ul class="info-durations">
+                <li><i class="fa-solid fa-tv" aria-hidden="true"></i><span>Téléviseur neuf</span><strong>1 an</strong></li>
+                <li><i class="fa-solid fa-mobile-screen-button" aria-hidden="true"></i><span>Téléphone neuf</span><strong>1 an</strong></li>
+                <li><i class="fa-solid fa-tablet-screen-button" aria-hidden="true"></i><span>Tablette neuve</span><strong>1 an</strong></li>
+                <li><i class="fa-solid fa-headphones" aria-hidden="true"></i><span>Accessoires neufs</span><strong>6 mois</strong></li>
+                <li><i class="fa-solid fa-laptop" aria-hidden="true"></i><span>Ordinateur d’occasion</span><strong>6 mois</strong></li>
+                <li><i class="fa-solid fa-mobile-screen-button" aria-hidden="true"></i><span>Téléphone d’occasion</span><strong>3 mois</strong></li>
+            </ul>
+            <div class="info-columns">
+                <div>
+                    <h4>Ce que la garantie couvre</h4>
+                    <ul class="info-list is-yes">
+                            <li>Réparation gratuite de toute panne technique interne.</li>
+                            <li>Remplacement ou remboursement en cas de défaut technique pendant la première semaine.</li>
+                            <li>Maintenance officielle du produit pendant toute la garantie.</li>
+                            <li>Traitement en 48 heures à 7 jours maximum ; au-delà, nous en assumons la responsabilité.</li>
+                    </ul>
+                </div>
+                <div>
+                    <h4>Ce qu’elle ne couvre pas</h4>
+                    <ul class="info-list is-no">
+                            <li>Casse ou dommage dû à une chute ou à un choc.</li>
+                            <li>Eau, humidité ou chaleur excessive.</li>
+                            <li>Mauvaise utilisation : chargeur non original, ouverture non autorisée…</li>
+                            <li>Produit non récupéré 90 jours après la notification.</li>
+                    </ul>
+                </div>
+            </div>
+            <details>
+                <summary>Comment utiliser ma garantie ?</summary>
+                <p>Gardez bien votre certificat de garantie : il est obligatoire pour toute demande. Écrivez-nous sur WhatsApp ou passez au magasin avec le produit et le certificat.</p>
+            </details>
+            <details>
+                <summary>Et si la garantie est terminée ?</summary>
+                <p>Nous proposons une réparation payante. La consultation est gratuite et vous recevez un devis. Si vous acceptez, la réparation prend 3 à 15 jours. Si vous refusez, le produit vous est rendu en l’état. Certaines pannes peuvent être irréparables.</p>
+            </details>
+            <details>
+                <summary>Puis-je échanger ou revendre mon produit ?</summary>
+                <p>Oui, vous pouvez l’échanger contre un autre ou le revendre au magasin s’il est en bon état. Le prix de rachat dépend de l’état et de la valeur du produit.</p>
+            </details>
+            <button type="button" class="info-whatsapp" onclick="openWhatsApp(event, 'Bonjour AZ TECH, j’ai une question sur la garantie.')"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i>Une question sur la garantie ?</button>
+            </div>
+        </details>
+
     </main>
 
     <!-- Direct order form -->
@@ -650,6 +767,7 @@
                     <span id="detail-price" class="text-2xl font-bold text-brand-blue"></span>
                 </div>
                 <p id="detail-stock" class="-mt-3 mb-4"></p>
+                <p class="detail-warranty"><i class="fa-solid fa-shield-halved" aria-hidden="true"></i><span>Article avec garantie</span><button type="button" onclick="closeProductDetails(); showInfo('garantie')">Voir les conditions</button></p>
                 <div id="detail-quantity-line" class="detail-line detail-qty"><span data-i18n="quantity">Quantité</span><span id="detail-quantity"></span></div>
                 <div id="detail-total-line" class="detail-line detail-total"><span data-i18n="total">Total</span><strong id="detail-total" class="text-xl text-brand-blue" aria-live="polite"></strong></div>
                 <button id="detail-order-button" type="button" class="w-full rounded-md bg-brand-orange px-5 py-3 font-bold text-white hover:brightness-95" data-i18n="addToCart">Ajouter au panier</button>
@@ -1729,6 +1847,7 @@
                 ]);
                 products.splice(0, products.length, ...rows.map(toStoreProduct));
                 deliveryModes = modes.map(mode => ({ ...mode, id: Number(mode.id) }));
+                renderDeliveryPrices();
                 applySettings(settings);
                 renderProducts();
                 if (!document.getElementById('checkout-modal').classList.contains('hidden') && checkoutItems.length) updateOrderSummary();
@@ -1755,6 +1874,19 @@
             if (!('IntersectionObserver' in window)) return;
             const showcase = document.querySelector('.showcase');
             new IntersectionObserver(([entry]) => showcase.classList.toggle('is-paused', !entry.isIntersecting)).observe(showcase);
+        }
+
+        function showInfo(id) {
+            const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            const box = document.getElementById(id);
+            box.open = true;
+            box.scrollIntoView({ behavior: calm ? 'auto' : 'smooth', block: 'start' });
+        }
+
+        function renderDeliveryPrices() {
+            if (!deliveryModes.length) return;
+            document.getElementById('delivery-prices').innerHTML = deliveryModes.map(mode => `
+                <div><dt>${escapeHtml(mode.name)}${mode.free_from != null ? `<small>Gratuite dès ${formatPrice(mode.free_from)}</small>` : ''}</dt><dd>${Number(mode.price) ? formatPrice(Number(mode.price)) : 'Gratuite'}</dd></div>`).join('');
         }
 
         // --- Tab Switching Logic ---
