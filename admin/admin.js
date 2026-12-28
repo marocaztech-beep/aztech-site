@@ -203,27 +203,67 @@
         renderProducts();
     }
 
+    function stockLabel(p) {
+        if (p.stock == null) return ' · stock non suivi';
+        if (p.stock === 0) return ' · <span class="font-bold text-red-700">rupture de stock</span>';
+        return ` · stock : <strong>${p.stock}</strong>`;
+    }
+
     function renderProducts() {
         const query = $('#products-search').value.trim().toLowerCase();
         const list = state.products.filter(p => !query || `${p.title} ${p.brand} ${p.category}`.toLowerCase().includes(query));
         $('#products-list').innerHTML = list.length ? list.map(p => `
-            <button type="button" data-product="${p.id}" class="flex w-full items-center gap-4 rounded-xl border border-gray-200 bg-white p-3 text-start hover:border-brand-orange">
+            <div class="product-row">
+            <button type="button" data-product="${p.id}" class="product-open">
                 <img src="${escapeHtml(p.images[0] || '/assets/az-symbol.png')}" alt="" class="h-16 w-16 shrink-0 rounded-lg bg-gray-50 object-contain">
                 <span class="min-w-0 flex-1">
                     <span class="block truncate font-semibold text-brand-blue">${escapeHtml(p.title)}</span>
-                    <span class="block text-sm text-gray-500">${escapeHtml(p.brand)} · ${CATEGORY_LABELS[p.category]}${p.active ? '' : ' · <span class="font-bold text-red-700">masqué</span>'}${p.stock == null ? '' : (p.stock === 0 ? ' · <span class="font-bold text-red-700">rupture de stock</span>' : ' · stock : <strong>' + p.stock + '</strong>')}</span>
+                    <span class="block text-sm text-gray-500">${escapeHtml(p.brand)} · ${CATEGORY_LABELS[p.category]}${p.active ? '' : ' · <span class="font-bold text-red-700">masqué</span>'}<span data-stock-label="${p.id}">${stockLabel(p)}</span></span>
                 </span>
                 <span class="text-end">
                     ${p.old_price ? `<span class="block text-xs text-gray-400 line-through">${money(p.old_price)}</span>` : ''}
                     <span class="block whitespace-nowrap font-bold text-brand-blue">${money(p.price)}</span>
                 </span>
-            </button>`).join('')
+            </button>
+            <form class="stock-form" data-stock-form="${p.id}">
+                <label>Stock<input name="stock" type="number" min="0" max="1000000" step="1" inputmode="numeric" placeholder="—" value="${p.stock ?? ''}" aria-label="Stock de ${escapeHtml(p.title)}"></label>
+                <button type="submit">Enregistrer</button>
+            </form>
+            </div>`).join('')
             : '<p class="rounded-xl border border-gray-200 bg-white p-6 text-center text-gray-500">Aucun article.</p>';
     }
     $('#products-search').addEventListener('input', renderProducts);
     $('#products-list').addEventListener('click', event => {
         const button = event.target.closest('[data-product]');
         if (button) openProduct(state.products.find(p => p.id === Number(button.dataset.product)));
+    });
+    // Stock modifiable directement dans la liste
+    $('#products-list').addEventListener('submit', async event => {
+        const form = event.target.closest('[data-stock-form]');
+        if (!form) return;
+        event.preventDefault();
+        const product = state.products.find(p => p.id === Number(form.dataset.stockForm));
+        const stock = numberOrNull(form.stock.value);
+        const button = form.querySelector('button');
+        button.disabled = true;
+        try {
+            // N'écrit que si le stock n'a pas bougé entre-temps (une commande a pu le faire baisser)
+            let query = db.from('shop_products').update({ stock, updated_at: new Date().toISOString() }).eq('id', product.id);
+            query = product.stock == null ? query.is('stock', null) : query.eq('stock', product.stock);
+            const saved = check(await query.select('id'));
+            if (!saved.length) {
+                const fresh = check(await db.from('shop_products').select('stock').eq('id', product.id).maybeSingle());
+                if (!fresh) throw new Error('Article introuvable. Actualisez la page.');
+                product.stock = fresh.stock;
+                form.stock.value = fresh.stock ?? '';
+                toast('Le stock a changé entre-temps (commande ?). Vérifiez le nombre puis réessayez.', true);
+            } else {
+                product.stock = stock;
+                toast('Stock enregistré');
+            }
+            document.querySelector(`[data-stock-label="${product.id}"]`).innerHTML = stockLabel(product);
+        } catch (error) { toast(error.message, true); }
+        finally { button.disabled = false; }
     });
     $('#add-product-button').addEventListener('click', () => openProduct(null));
 

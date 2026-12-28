@@ -19,6 +19,14 @@
         .brand-wordmark-copy::after { position: absolute; right: 0; bottom: -.02em; left: 0; height: .38em; border-bottom: 3px solid #E5091B; border-radius: 0 0 50% 50%; content: ''; transform: rotate(-3deg); }
         .field { margin-top: .25rem; width: 100%; border-radius: .5rem; border: 1px solid #d1d5db; padding: .55rem .75rem; font-weight: 400; }
         .field:focus { outline: none; border-color: #E5091B; box-shadow: 0 0 0 3px rgba(229, 9, 27, .15); }
+        .product-row { display: flex; min-width: 0; flex-wrap: wrap; align-items: center; gap: .75rem; border: 1px solid #e5e7eb; border-radius: .75rem; background: #fff; padding: .75rem; }
+        .product-row:hover { border-color: #E5091B; }
+        .product-open { display: flex; min-width: 0; flex: 1 1 260px; align-items: center; gap: 1rem; text-align: start; }
+        .stock-form { display: flex; align-items: center; gap: .5rem; margin-inline-start: auto; font-size: .875rem; font-weight: 600; }
+        .stock-form input { width: 84px; height: 42px; margin-inline-start: .35rem; border: 1px solid #9ca3af; border-radius: .5rem; padding: 0 .6rem; font-weight: 700; }
+        .stock-form input:focus { outline: none; border-color: #E5091B; box-shadow: 0 0 0 3px rgba(229, 9, 27, .15); }
+        .stock-form button { height: 42px; border-radius: .5rem; background: #101012; padding: 0 .9rem; color: #fff; font-weight: 700; }
+        .stock-form button:disabled { opacity: .5; }
     </style>
 </head>
 <body class="min-h-screen text-gray-800">
@@ -98,6 +106,7 @@
                         <button id="add-product-button" type="button" class="rounded-lg bg-brand-orange px-4 py-2 text-sm font-bold text-white hover:brightness-95">+ Ajouter un article</button>
                     </div>
                 </div>
+                <p class="mb-3 text-sm text-gray-500">Stock : écrivez le nombre de pièces puis Enregistrer. Vide = stock non suivi, 0 = rupture de stock.</p>
                 <div id="products-list" class="grid gap-3"></div>
             </div>
 
@@ -243,6 +252,6 @@
 
     <script src="/config.js?v=2"></script>
     <script src="/assets/vendor/supabase/supabase.js?v=2"></script>
-    <script src="/admin/admin.js?v=3" defer></script>
+    <script src="/admin/admin.js?v=4" defer></script>
 </body>
 </html>
