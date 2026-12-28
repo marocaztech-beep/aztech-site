@@ -457,6 +457,7 @@
                         <ul>
                             <li><i class="fas fa-location-dot" aria-hidden="true"></i><span><span data-store-address>Boulevard Omar Ibn Al Khattab, Anassi, Casablanca</span></span></li>
                             <li><i class="fas fa-phone" aria-hidden="true"></i><a data-store-phone href="tel:+212625333457">+212 625 333 457</a></li>
+                            <li><i class="fas fa-envelope" aria-hidden="true"></i><a data-store-email href="mailto:marocaztech@gmail.com">marocaztech@gmail.com</a></li>
                             <li><i class="fas fa-truck" aria-hidden="true"></i><span>Livraison partout au Maroc, paiement à la livraison</span></li>
                         </ul>
                         <div class="shop-visit-links">
@@ -690,6 +691,7 @@
                     <h4 class="mb-4 font-bold" data-i18n="whatsappContact">التواصل عبر واتساب</h4>
                     <p class="mb-3 text-sm text-white/75"><span data-store-address>Boulevard Omar Ibn Al Khattab, Anassi, Casablanca</span><br><a href="https://www.google.com/maps/search/?api=1&amp;query=AZ%20TECH%20MAROC%20Casablanca" target="_blank" rel="noopener" class="underline">Itinéraire sur Google Maps</a></p>
                     <p id="footer-phone" class="mb-3 text-sm text-white/75">+212 625 333 457</p>
+                    <p class="mb-3 text-sm text-white/75"><a data-store-email href="mailto:marocaztech@gmail.com" class="underline">marocaztech@gmail.com</a></p>
                     <a id="footer-whatsapp" href="https://wa.me/212625333457" onclick="openWhatsApp(event)" target="_blank" rel="noopener" class="inline-block rounded-md bg-brand-orange px-4 py-2 font-semibold text-white hover:brightness-95" data-i18n="writeUs">Écrivez-nous</a>
                 </div>
             </div>
@@ -1702,6 +1704,10 @@
             const shopPhone = document.querySelector('[data-store-phone]');
             shopPhone.textContent = display;
             shopPhone.href = 'tel:+' + WHATSAPP_NUMBER;
+            const email = String(map.store_email || '').trim();
+            if (/^\S+@\S+\.\S+$/.test(email)) {
+                document.querySelectorAll('[data-store-email]').forEach(el => { el.textContent = email; el.href = 'mailto:' + email; });
+            }
             const address = String(map.store_address || '').trim();
             // L'adresse saisie dans l'admin remplace celle d'origine, sauf la première version tapée en majuscules.
             if (address && address !== 'CASABLANCA ANASI Boulevard Omar ibn AL khattab') {
