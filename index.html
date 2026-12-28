@@ -51,6 +51,57 @@
             .checkout-success-icon, .order-sending-icon { animation: none; }
             .category-banner-image { transition: none; }
         }
+
+        /* Quantité */
+        .qty-step { display: inline-flex; flex: 1 0 104px; align-items: center; justify-content: space-between; overflow: hidden; border: 1px solid #d1d5db; border-radius: .5rem; background: #fff; }
+        .qty-step button { width: 36px; height: 44px; font-size: 1.1rem; color: #374151; }
+        .qty-step button:hover { background: #f3f4f6; }
+        .qty-step button:focus-visible { outline: 2px solid #E5091B; outline-offset: -2px; }
+        .qty-step button:disabled { opacity: .3; cursor: not-allowed; }
+        .qty-step output { min-width: 24px; text-align: center; font-size: .9rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+        .card-buy { display: flex; flex-wrap: wrap; gap: .5rem; }
+        .card-buy > .card-add { flex: 2 1 112px; width: auto; white-space: nowrap; }
+        .detail-line { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+        .detail-line.hidden { display: none; }
+        .detail-qty { margin-bottom: 1rem; border-top: 1px solid #e5e7eb; border-bottom: 1px solid #e5e7eb; padding: .75rem 0; font-size: .9rem; font-weight: 600; }
+        .detail-qty .qty-step { flex: 0 0 132px; }
+        .detail-qty .qty-step button { width: 44px; }
+        .detail-total { margin-bottom: 1rem; }
+        .detail-order-now { margin-top: .6rem; width: 100%; border: 2px solid #E5091B; border-radius: .375rem; padding: .65rem 1.25rem; font-weight: 700; color: #E5091B; }
+        .detail-order-now:hover { background: #fef2f2; }
+
+        /* Cartes, photos et panier */
+        .product-photo { position: relative; }
+        .product-photo .second-photo { position: absolute; inset: 0; height: 100%; width: 100%; object-fit: contain; background: #f9fafb; opacity: 0; transition: opacity .35s; }
+        .shop-toast { position: fixed; bottom: 1.5rem; left: 50%; z-index: 110; width: max-content; max-width: 80vw; border-radius: .6rem; background: #101012; padding: .75rem 1.1rem; color: #fff; font-size: .9rem; font-weight: 600; opacity: 0; transform: translate(-50%, 1rem); transition: opacity .25s, transform .25s; pointer-events: none; }
+        .shop-toast.is-visible { opacity: 1; transform: translate(-50%, 0); }
+        .flying-photo { position: fixed; z-index: 120; border-radius: .6rem; object-fit: contain; pointer-events: none; }
+        @media (hover: hover) {
+            .product-card:hover .second-photo.is-loaded { opacity: 1; }
+        }
+        @keyframes rise-in { from { opacity: 0; transform: translateY(22px); } }
+        @keyframes fade-in { from { opacity: 0; } }
+        @keyframes modal-in { from { opacity: 0; transform: translateY(14px) scale(.975); } }
+        @keyframes badge-bump { 40% { transform: scale(1.4); } }
+        @media (prefers-reduced-motion: no-preference) {
+            .hero-banner .relative > * { animation: rise-in .65s cubic-bezier(.2,.8,.2,1) backwards; }
+            .hero-banner .relative > :nth-child(2) { animation-delay: .08s; }
+            .hero-banner .relative > :nth-child(3) { animation-delay: .16s; }
+            .hero-banner .relative > :nth-child(4) { animation-delay: .24s; }
+            .hero-banner .relative > :nth-child(5) { animation-delay: .32s; }
+            .product-card { transition: transform .25s, box-shadow .25s, border-color .25s; }
+            .product-card.reveal-wait { opacity: 0; }
+            .product-card.reveal-in { animation: rise-in .55s cubic-bezier(.2,.8,.2,1) backwards; animation-delay: var(--reveal-delay, 0s); }
+            #product-detail-modal.flex, #checkout-modal.flex { animation: fade-in .2s ease-out; }
+            #product-detail-modal.flex > section, #checkout-modal.flex > section { animation: modal-in .3s cubic-bezier(.2,.8,.2,1); }
+            .badge-bump { animation: badge-bump .4s ease-out; }
+        }
+        @media (prefers-reduced-motion: no-preference) and (hover: hover) {
+            .product-card:hover { transform: translateY(-4px); }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .shop-toast, .product-photo .second-photo { transition: none; }
+        }
     </style>
 </head>
 <body class="text-gray-800">
@@ -403,7 +454,10 @@
                     <span id="detail-price" class="text-2xl font-bold text-brand-blue"></span>
                 </div>
                 <p id="detail-stock" class="-mt-3 mb-4"></p>
+                <div id="detail-quantity-line" class="detail-line detail-qty"><span data-i18n="quantity">Quantité</span><span id="detail-quantity"></span></div>
+                <div id="detail-total-line" class="detail-line detail-total"><span data-i18n="total">Total</span><strong id="detail-total" class="text-xl text-brand-blue" aria-live="polite"></strong></div>
                 <button id="detail-order-button" type="button" class="w-full rounded-md bg-brand-orange px-5 py-3 font-bold text-white hover:brightness-95" data-i18n="addToCart">Ajouter au panier</button>
+                <button id="detail-order-now" type="button" class="detail-order-now" data-i18n="order">Commander</button>
             </div>
         </section>
     </div>
@@ -459,6 +513,10 @@
         let detailImageIndex = 0;
         let selectedReviewRating = 0;
         const cart = new Map();
+        const chosenQuantities = new Map();
+        const revealedCards = new Set();
+        let revealObserver = null;
+        let toastTimer = null;
         let checkoutItems = [];
         let checkoutFromCart = false;
         const currentLanguage = 'fr';
@@ -711,6 +769,11 @@
             detailButton.classList.toggle('opacity-40', detailSoldOut);
             detailButton.classList.toggle('cursor-not-allowed', detailSoldOut);
             document.getElementById('detail-stock').innerHTML = stockBadge(product);
+            document.getElementById('detail-quantity').innerHTML = quantityStepper(product);
+            document.getElementById('detail-quantity-line').classList.toggle('hidden', detailSoldOut);
+            document.getElementById('detail-total-line').classList.toggle('hidden', detailSoldOut);
+            document.getElementById('detail-order-now').classList.toggle('hidden', detailSoldOut);
+            updateDetailTotal();
             const modal = document.getElementById('product-detail-modal');
             modal.classList.remove('hidden');
             modal.classList.add('flex');
@@ -783,22 +846,140 @@
             return '<span class="mt-1 block text-xs font-semibold text-green-700">En stock</span>';
         }
 
-        function addToCart(productId) {
+        // Quantité choisie sur les cartes et dans la fiche (la même pour un article donné)
+        function chosenQuantity(product) {
+            return Math.max(1, Math.min(quantityLimit(product), chosenQuantities.get(product.id) || 1));
+        }
+
+        function quantityStepper(product) {
+            const quantity = chosenQuantity(product);
+            return `<span class="qty-step" role="group" aria-label="Quantité" data-quantity-product="${product.id}">
+                <button type="button" onclick="changeChosenQuantity(${product.id}, -1)" ${quantity <= 1 ? 'disabled' : ''} aria-label="Diminuer la quantité">−</button>
+                <output>${quantity}</output>
+                <button type="button" onclick="changeChosenQuantity(${product.id}, 1)" ${quantity >= quantityLimit(product) ? 'disabled' : ''} aria-label="Augmenter la quantité">+</button>
+            </span>`;
+        }
+
+        function changeChosenQuantity(productId, change) {
+            const product = products.find(item => item.id === productId);
+            if (product) setChosenQuantity(product, chosenQuantity(product) + change);
+        }
+
+        function setChosenQuantity(product, value) {
+            chosenQuantities.set(product.id, value);
+            const quantity = chosenQuantity(product);
+            chosenQuantities.set(product.id, quantity);
+            document.querySelectorAll(`[data-quantity-product="${product.id}"]`).forEach(stepper => {
+                const [minus, output, plus] = stepper.children;
+                output.textContent = quantity;
+                minus.disabled = quantity <= 1;
+                plus.disabled = quantity >= quantityLimit(product);
+            });
+            updateDetailTotal();
+        }
+
+        function updateDetailTotal() {
+            const product = products.find(item => item.id === Number(document.getElementById('detail-order-button').dataset.productId));
+            if (product) document.getElementById('detail-total').textContent = formatPrice(product.price * chosenQuantity(product));
+        }
+
+        function showToast(message) {
+            const toast = document.getElementById('shop-toast');
+            toast.textContent = message;
+            toast.classList.add('is-visible');
+            window.clearTimeout(toastTimer);
+            toastTimer = window.setTimeout(() => toast.classList.remove('is-visible'), 2400);
+        }
+
+        // Ajoute la quantité choisie, sans dépasser le stock ; la photo « part » vers le panier
+        function addToCart(productId, photo) {
             const product = products.find(item => item.id === productId);
             if (!product) return;
-            const quantity = cart.get(productId) || 0;
             if (product.stock === 0) {
-                document.getElementById('cart-announcement').textContent = 'Cet article est en rupture de stock.';
+                showToast('Cet article est en rupture de stock.');
                 return;
             }
-            if (quantity >= quantityLimit(product)) {
-                document.getElementById('cart-announcement').textContent = product.stock != null && product.stock < 20
-                    ? `Stock disponible : ${product.stock}.` : 'Maximum 20 articles par produit.';
+            const inCart = cart.get(productId) || 0;
+            const limit = quantityLimit(product);
+            const added = Math.min(chosenQuantity(product), limit - inCart);
+            if (added <= 0) {
+                showToast(limit < 20
+                    ? `Stock disponible : ${product.stock}. Vous avez déjà tout dans le panier.` : 'Maximum 20 pièces par article.');
                 return;
             }
-            cart.set(productId, quantity + 1);
+            const partial = added < chosenQuantity(product);
+            cart.set(productId, inCart + added);
+            setChosenQuantity(product, 1);
             renderCart();
-            document.getElementById('cart-announcement').textContent = t('itemAdded') + ' ' + product.title;
+            flyToCart(photo);
+            showToast(partial
+                ? `Quantité maximale atteinte : ${added} ajouté${added > 1 ? 's' : ''} au panier.`
+                : (added > 1 ? `${added} articles ajoutés au panier.` : t('itemAdded')));
+        }
+
+        function addFromCard(button, productId) {
+            addToCart(productId, button.closest('.product-card').querySelector('img'));
+        }
+
+        function flyToCart(photo) {
+            const badge = ['mobile-cart-count', 'desktop-cart-count'].map(id => document.getElementById(id)).find(element => element.offsetParent);
+            if (!badge || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+            const bump = () => {
+                badge.classList.remove('badge-bump');
+                void badge.offsetWidth;
+                badge.classList.add('badge-bump');
+            };
+            if (!photo || !photo.animate) { bump(); return; }
+            const from = photo.getBoundingClientRect();
+            const to = badge.getBoundingClientRect();
+            const copy = document.createElement('img');
+            copy.src = photo.currentSrc || photo.src;
+            copy.alt = '';
+            copy.className = 'flying-photo';
+            Object.assign(copy.style, { left: from.left + 'px', top: from.top + 'px', width: from.width + 'px', height: from.height + 'px' });
+            document.body.append(copy);
+            const x = to.left + to.width / 2 - from.left - from.width / 2;
+            const y = to.top + to.height / 2 - from.top - from.height / 2;
+            const flight = copy.animate([
+                { transform: 'none', opacity: 1 },
+                { transform: `translate(${x * .5}px, ${y * .65}px) scale(.45)`, opacity: .95, offset: .55 },
+                { transform: `translate(${x}px, ${y}px) scale(.06)`, opacity: .3 }
+            ], { duration: 650, easing: 'cubic-bezier(.4,0,.2,1)' });
+            let landed = false;
+            const land = () => {
+                if (landed) return;
+                landed = true;
+                copy.remove();
+                bump();
+            };
+            flight.onfinish = land;
+            window.setTimeout(land, 800); // au cas où l'onglet passe en arrière-plan
+        }
+
+        // Les cartes apparaissent une seule fois, quand elles arrivent à l'écran
+        function revealCards() {
+            if (!('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+            if (revealObserver) revealObserver.disconnect();
+            revealObserver = new IntersectionObserver(entries => {
+                entries.filter(entry => entry.isIntersecting).forEach((entry, index) => {
+                    const card = entry.target;
+                    revealObserver.unobserve(card);
+                    revealedCards.add(card.dataset.revealKey);
+                    card.style.setProperty('--reveal-delay', Math.min(index, 4) * .07 + 's');
+                    card.classList.replace('reveal-wait', 'reveal-in');
+                    card.addEventListener('animationend', event => {
+                        if (event.target === card) card.classList.remove('reveal-in');
+                    });
+                });
+            }, { threshold: .08 });
+            document.querySelectorAll('[id$="-products-container"], #promotions-slider').forEach(container => {
+                container.querySelectorAll('.product-card').forEach(card => {
+                    card.dataset.revealKey = container.id + ':' + card.dataset.productCard;
+                    if (revealedCards.has(card.dataset.revealKey)) return;
+                    card.classList.add('reveal-wait');
+                    revealObserver.observe(card);
+                });
+            });
         }
 
         function renderCart() {
@@ -916,8 +1097,9 @@
 
         function checkoutProduct(productId) {
             if (!products.some(product => product.id === productId)) return;
+            const quantity = chosenQuantity(products.find(product => product.id === productId));
             closeProductDetails();
-            openOrderCheckout([[productId, 1]], false);
+            openOrderCheckout([[productId, quantity]], false);
         }
 
         function closeCheckout() {
@@ -1118,6 +1300,7 @@
                     cart.clear();
                     renderCart();
                 }
+                chosenQuantities.clear();
                 checkoutItems = [];
                 checkoutFromCart = false;
                 loadManagedCatalog();
@@ -1138,10 +1321,10 @@
         function createProductCard(product) {
             const soldOut = product.stock === 0;
             return `
-                <article class="flex h-full flex-col rounded-xl border border-gray-200 bg-white p-3 shadow-sm transition hover:border-brand-orange hover:shadow-md md:p-4">
+                <article data-product-card="${product.id}" class="product-card flex h-full flex-col rounded-xl border border-gray-200 bg-white p-3 shadow-sm transition hover:border-brand-orange hover:shadow-md md:p-4">
                     ${product.discount ? `<span class="mb-3 w-fit rounded bg-brand-orange px-2 py-1 text-xs font-bold text-white">-${product.discount}%</span>` : '<span class="mb-3 h-6"></span>'}
                     <button type="button" onclick="openProductDetails(${product.id})" class="block w-full text-start">
-                        <div class="mb-4 aspect-square overflow-hidden rounded-lg bg-gray-50">
+                        <div class="product-photo mb-4 aspect-square overflow-hidden rounded-lg bg-gray-50"${product.images[1] ? ` data-second-photo="${escapeHtml(productImageUrl(product.images[1]))}"` : ''}>
                             <img src="${escapeHtml(productImageUrl(product.img))}" alt="${escapeHtml(product.title)}" loading="lazy" class="h-full w-full object-contain transition duration-300 hover:scale-[1.03]">
                         </div>
                         <span class="text-xs font-semibold uppercase tracking-wide text-gray-500">${escapeHtml(product.brand)}</span>
@@ -1152,9 +1335,12 @@
                         <span class="mt-2 inline-block text-sm font-semibold text-brand-blue underline underline-offset-4">${t('details')}</span>
                     </button>
                     <div class="mt-auto grid gap-2 pt-4">
-                        <button type="button" onclick="addToCart(${product.id})" ${soldOut ? 'disabled' : ''} class="${soldOut ? 'pointer-events-none opacity-40 ' : ''}flex w-full items-center justify-center gap-2 rounded-lg border-2 border-brand-orange bg-white px-3 py-2.5 font-bold text-brand-orange transition hover:bg-red-50 focus:outline-none focus:ring-2 focus:ring-red-200">
-                            <i class="fa-solid fa-cart-plus" aria-hidden="true"></i>${t('addToCart')}
+                        <div class="card-buy">
+                        ${soldOut ? '' : quantityStepper(product)}
+                        <button type="button" onclick="addFromCard(this, ${product.id})" ${soldOut ? 'disabled' : ''} aria-label="${t('addToCart')}" class="card-add ${soldOut ? 'pointer-events-none opacity-40 ' : ''}flex w-full items-center justify-center gap-2 rounded-lg border-2 border-brand-orange bg-white px-3 py-2.5 font-bold text-brand-orange transition hover:bg-red-50 focus:outline-none focus:ring-2 focus:ring-red-200">
+                            <i class="fa-solid fa-cart-plus" aria-hidden="true"></i>Ajouter
                         </button>
+                        </div>
                         <button type="button" onclick="checkoutProduct(${product.id})" ${soldOut ? 'disabled' : ''} class="${soldOut ? 'pointer-events-none opacity-40 ' : ''}flex w-full items-center justify-center gap-2 rounded-lg bg-brand-orange px-3 py-2.5 font-bold text-white transition hover:brightness-95 focus:outline-none focus:ring-2 focus:ring-red-200">
                             <i class="fa-solid fa-bolt" aria-hidden="true"></i>${t('order')}
                         </button>
@@ -1192,6 +1378,7 @@
             document.getElementById('featured-products-container').innerHTML = products.slice(0, 8).map(createProductCard).join('');
             renderPromotions();
             renderCart();
+            revealCards();
         }
 
         async function azApi(path, { method = 'GET', body } = {}) {
@@ -1339,9 +1526,24 @@
             });
             startPromotionRotation();
             document.getElementById('detail-order-button').addEventListener('click', event => {
-                const productId = Number(event.currentTarget.dataset.productId);
+                addToCart(Number(event.currentTarget.dataset.productId), document.getElementById('detail-image'));
                 closeProductDetails();
-                addToCart(productId);
+            });
+            document.getElementById('detail-order-now').addEventListener('click', () => {
+                checkoutProduct(Number(document.getElementById('detail-order-button').dataset.productId));
+            });
+            // La deuxième photo n'est chargée qu'au survol, pour ne pas alourdir la page
+            document.addEventListener('pointerover', event => {
+                if (event.pointerType !== 'mouse') return;
+                const card = event.target.closest('.product-card');
+                const box = card && card.querySelector('[data-second-photo]');
+                if (!box || box.querySelector('.second-photo')) return;
+                const image = document.createElement('img');
+                image.alt = '';
+                image.className = 'second-photo';
+                image.addEventListener('load', () => image.classList.add('is-loaded'));
+                image.src = box.dataset.secondPhoto;
+                box.append(image);
             });
             document.getElementById('detail-image-previous').addEventListener('click', () => moveProductDetailImage(-1));
             document.getElementById('detail-image-next').addEventListener('click', () => moveProductDetailImage(1));
@@ -1367,5 +1569,6 @@
         });
 
     </script>
+    <div id="shop-toast" class="shop-toast" role="status"></div>
 </body>
 </html>
